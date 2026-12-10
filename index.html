@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noel Johnbosco — Electrical Engineer</title>
+  <meta name="description" content="Portfolio of Noel Johnbosco, Electrical Engineering student at University of Pittsburgh. PCB design, embedded systems, aerospace electronics." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <span class="nav-logo">NJ</span>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact" class="btn-nav">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-tag">B.S. Electrical Engineering · University of Pittsburgh · Class of 2027</p>
+      <h1>Noel Johnbosco</h1>
+      <p class="hero-sub">
+        Hardware engineer focused on PCB design, embedded systems, and space-grade electronics.
+        Currently interning at <span class="accent">NASA Goddard Space Flight Center</span>.
+      </p>
+      <div class="hero-links">
+        <a href="https://linkedin.com/in/noel-johnbosco" target="_blank" class="btn">LinkedIn</a>
+        <a href="https://github.com/noeljb2" target="_blank" class="btn btn-outline">GitHub</a>
+        <a href="mailto:nbj5@pitt.edu" class="btn btn-outline">Email</a>
+      </div>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">Altium Designer</span>
+      <span class="badge">STM32</span>
+      <span class="badge">LTspice</span>
+      <span class="badge">Python</span>
+      <span class="badge">C/C++</span>
+      <span class="badge">PolarFire SoC</span>
+      <span class="badge">PCIe</span>
+      <span class="badge">CAN / RS-422</span>
+      <span class="badge">LoRa</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a junior Electrical Engineering student at the University of Pittsburgh (GPA 3.6, Dean's List, IEEE Member)
+            with deep hands-on experience in PCB design, embedded firmware, and test automation — from aerospace
+            flight hardware down to rocketry avionics.
+          </p>
+          <p>
+            My work spans the full hardware lifecycle: schematic capture and multilayer layout in Altium Designer,
+            bring-up with oscilloscopes and logic analyzers, bare-metal firmware on ARM Cortex-M and FPGA platforms,
+            and Python test automation that cuts validation time by 75% or more.
+          </p>
+          <p>
+            I hold an ITAR certification through the NSF SHREC Center, and have designed hardware that has
+            flown at competition altitude at IREC 2026 and is targeted for orbit on the ISS.
+          </p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-num">5+</span>
+              <span class="stat-label">PCBs designed &amp; brought up</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">3.6</span>
+              <span class="stat-label">GPA · Dean's List</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">30+</span>
+              <span class="stat-label">Member avionics team led</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-edu">
+          <div class="edu-card">
+            <div class="edu-icon">🎓</div>
+            <div>
+              <h3>University of Pittsburgh</h3>
+              <p>B.S. Electrical Engineering</p>
+              <p class="muted">Concentration: Autonomous Systems</p>
+              <p class="muted">Expected December 2027 &nbsp;·&nbsp; GPA 3.6</p>
+              <p class="muted">Dean's List &nbsp;·&nbsp; IEEE Member &nbsp;·&nbsp; ITAR Certified</p>
+              <p class="coursework">Digital Circuits &amp; Systems · Embedded Processors &amp; Interfacing · Microelectronic Circuits · Computer Networks</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div>
+                <h3>NASA Goddard Space Flight Center — Greenbelt, MD</h3>
+                <p class="tl-role">Electrical Engineering Pathways Intern — Flight Hardware Branch</p>
+              </div>
+              <span class="tl-date">Aug 2026 – Present</span>
+            </div>
+            <ul>
+              <li>Developing a rad-hard power board with RS-422 for LID-1, a lunar infrastructure demo with Northrop Grumman.</li>
+              <li>Simulating power topologies in LTspice to verify regulation and component stress/derating margins.</li>
+              <li>Designing the valve ground test board that validates the VMS instrument valve system for the DAVINCI Venus probe.</li>
+            </ul>
+            <div class="tl-tags">
+              <span>LTspice</span><span>RS-422</span><span>Rad-Hard</span><span>Flight Hardware</span><span>Altium</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div>
+                <h3>Hellbender Robotics — Pittsburgh, PA</h3>
+                <p class="tl-role">Electrical Engineering Intern</p>
+              </div>
+              <span class="tl-date">May 2026 – Aug 2026</span>
+            </div>
+            <ul>
+              <li>Designed a Trimble BD992 GNSS/INS carrier for a customer's autonomy stack: buck/boost rails, CAN, 100BASE-T.</li>
+              <li>Designed the schematic for a 10GBASE-T1 single-pair Ethernet PHY carrying the camera system's data link.</li>
+              <li>Solved a 10BASE-T1S termination problem with a crimp-in RJ45 flex PCB, cutting cost from $20 (COTS) to under $3.</li>
+              <li>Prototyped ribbon-cable and COTS alternatives first; the flex design fit smaller and moved into production.</li>
+            </ul>
+            <div class="tl-tags">
+              <span>GNSS/INS</span><span>CAN</span><span>10GBASE-T1</span><span>Flex PCB</span><span>Buck/Boost</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div>
+                <h3>PITT SOAR — University of Pittsburgh</h3>
+                <p class="tl-role">Principal Avionics Engineer (2026–) · Avionics Lead (2025–26) · Hardware Engineer (2024–25)</p>
+              </div>
+              <span class="tl-date">Aug 2024 – Present</span>
+            </div>
+            <ul>
+              <li>Lead a 30+ member avionics team, owning part selection, layout review, and bring-up of 5 boards.</li>
+              <li>Designed an STM32 flight computer PCB with SPI IMU, I2C barometer, and SDIO logging; flown at IREC 2026.</li>
+              <li>Built a Python HIL validation rig injecting simulated IMU/GPS/baro data; caught an early-apogee-detection edge case.</li>
+              <li>Leading weekly meetings, design reviews, and onboarding; mentoring members on Altium Designer and STM32 firmware.</li>
+              <li>Competed at IREC (International Rocket Engineering Competition) in New Mexico — 150+ international teams.</li>
+            </ul>
+            <div class="tl-tags">
+              <span>STM32</span><span>Altium</span><span>HIL Testing</span><span>IREC 2026</span><span>ESP32</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div>
+                <h3>NSF SHREC Center — University of Pittsburgh</h3>
+                <p class="tl-role">Undergraduate Researcher — ITAR Certified</p>
+              </div>
+              <span class="tl-date">Jan 2026 – Present</span>
+            </div>
+            <ul>
+              <li>Developing bare-metal power-supervisor firmware for a rad-hard PolarFire SoC FPGA system targeting the ISS.</li>
+              <li>Implemented I2C bit-banging, CAN, UART, and ADC drivers; debugged bring-up with scope and logic analyzer.</li>
+              <li>Working with Atmega64M1 rad-hard MCU (SNAP Debugger) developing analog drivers (ADC, DAC, Comparator).</li>
+            </ul>
+            <div class="tl-tags">
+              <span>PolarFire SoC</span><span>FPGA</span><span>Bare-Metal C</span><span>ITAR</span><span>ISS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div>
+                <h3>NSF FUSE AI Hardware Project — University of Pittsburgh</h3>
+                <p class="tl-role">Undergraduate Researcher — NanoFab / RRAM</p>
+              </div>
+              <span class="tl-date">May 2025 – Aug 2025</span>
+            </div>
+            <ul>
+              <li>Simulated RRAM-based matrix multiplication in neural network models, achieving &lt;5% quantization error.</li>
+              <li>Automated characterization of 50+ RRAM devices in Python, cutting test time from 2 hours to 20 minutes.</li>
+              <li>Gained exposure to NanoFab environment, photolithography, and device I-V characterization.</li>
+            </ul>
+            <div class="tl-tags">
+              <span>RRAM</span><span>Python</span><span>AI Hardware</span><span>NanoFab</span><span>Test Automation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div>
+                <h3>Acutronic USA — Pittsburgh, PA</h3>
+                <p class="tl-role">Software Engineering Intern</p>
+              </div>
+              <span class="tl-date">Jan 2025 – Apr 2025</span>
+            </div>
+            <ul>
+              <li>Built automated gyroscope calibration test tooling (Python GUI, SQL Server backend), cutting test runtime 75%.</li>
+              <li>Developed software tools in VBA, Python, C#, and SQL for autonomous test data management.</li>
+            </ul>
+            <div class="tl-tags">
+              <span>Python</span><span>SQL</span><span>Test Automation</span><span>VBA</span><span>C#</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-icon">🖥️</div>
+          <h3>Raspberry Pi CM5 Carrier Board</h3>
+          <p>
+            SoM carrier board for a field monitor application. Routed impedance-controlled MDI Ethernet, MIPI DSI,
+            and PCIe Gen 2 M.2 NVMe on a 4-layer SIG/GND/GND/SIG stackup.
+            Implemented a TPS2117 dual-source power mux (2S Li-ion + USB-C) feeding dual TPS56339 buck converters.
+          </p>
+          <div class="project-tags">
+            <span>PCIe Gen 2</span><span>MIPI DSI</span><span>Impedance Control</span><span>Power Mux</span><span>4-Layer</span>
+          </div>
+          <button class="project-3d-btn" onclick="open3DViewer('models/cm5_carrier.step', 'CM5 Carrier Board')">
+            ⬡ View 3D Model
+          </button>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">📡</div>
+          <h3>Static Fire Test Stand DAQ (TSE V4)</h3>
+          <p>
+            RP2350B DAQ board with SX1262 LoRa telemetry, SDIO logging, and a MOSFET pyro channel.
+            Built a low-noise analog chain: REF5050 voltage reference, cascaded LT3045 LDOs, and a 24-bit AD7190 ADC
+            running up to 4.8 kSPS. Instrumented load cell, pressure transducer, and PT1000 RTD (MAX31865) channels
+            for solid motor static fire testing. Engineered wireless activation and DAQ firmware.
+          </p>
+          <div class="project-tags">
+            <span>RP2350B</span><span>LoRa</span><span>24-bit ADC</span><span>Low-Noise Analog</span><span>Altium</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🚀</div>
+          <h3>Airbrake Control System</h3>
+          <p>
+            4-layer STM32F411 PCB for servo-driven airbrakes on a high-power rocket. Features IMU, barometer, SD logging,
+            3.3V buck regulator, PWM output for servo motor, USB-C for serial/power, and 2S Li-ion battery input.
+            Wrote bare-metal firmware and modeled the control loop in MATLAB Simulink before hardware integration.
+          </p>
+          <div class="project-tags">
+            <span>STM32F411</span><span>Bare-Metal C</span><span>Simulink</span><span>Control Systems</span><span>4-Layer</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🛰️</div>
+          <h3>Liquid Engine Ground Station</h3>
+          <p>
+            4-layer PCB for RS422 link + RF telemetry. RS422 transceiver (full duplex) with 3.3V buck, LoRa Core SX1262
+            RF module, USB-C for serial/power, and impedance-matched antenna trace. Experimented with hierarchical
+            schematic design. Deployed and tested during liquid engine static fire.
+          </p>
+          <div class="project-tags">
+            <span>RS-422</span><span>LoRa SX1262</span><span>RF Design</span><span>Hierarchical SCH</span>
+          </div>
+          <button class="project-3d-btn" onclick="open3DViewer('models/ground_station.step', 'Liquid Engine Ground Station')">
+            ⬡ View 3D Model
+          </button>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🎮</div>
+          <h3>Junior Design — Bop It PCB</h3>
+          <p>
+            4-layer PCB centered on ESP32-S3-WROOM-1 for an interactive Bop It game. Integrated 9DOF IMU,
+            microphone, speaker with audio player, rotary potentiometer, PWM LEDs, SPI LCD screen,
+            3.3V buck, 5V LDO, and 2S Li-ion power. Designed schematic in collaboration with teammates.
+          </p>
+          <div class="project-tags">
+            <span>ESP32-S3</span><span>9DOF IMU</span><span>Audio</span><span>SPI LCD</span><span>4-Layer</span>
+          </div>
+          <button class="project-3d-btn" onclick="open3DViewer('models/bop_it.step', 'Bop It PCB')">
+            ⬡ View 3D Model
+          </button>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🚪</div>
+          <h3>RFID Door Opener PCB</h3>
+          <p>
+            First PCB — 2-layer design in EasyEDA. Teensy 4.1 MCU, stepper motor driver, RFID sensor,
+            and LDO regulator. Hand-soldered 0603 and 0805 components. Wrote firmware to read and write RFID tags,
+            cross-referencing an SD card file to control door lock access.
+          </p>
+          <div class="project-tags">
+            <span>Teensy 4.1</span><span>EasyEDA</span><span>RFID</span><span>Stepper Motor</span><span>2-Layer</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">⚡</div>
+          <h3>555 Wireless Motor Speed Controller</h3>
+          <p>
+            2-layer PCB designed in Altium Designer, simulated in LTspice and prototyped on breadboard first.
+            Uses a 555 timer in astable and monostable configuration with CD4017 decade counter to step motor
+            speed levels via diode OR logic. IR sensor receives 38 kHz TV remote signals for wireless control.
+          </p>
+          <div class="project-tags">
+            <span>555 Timer</span><span>LTspice</span><span>IR Sensor</span><span>Altium</span><span>PWM</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-icon">🛸</div>
+          <h3>Rocket Payload Recovery Firmware</h3>
+          <p>
+            Recovery firmware for a 2U rocket payload. Barometer and IMU for liftoff and apogee detection,
+            light sensor for nose cone separation detection, PYRO outputs for black powder charges,
+            telemetry link transmitting GPS packets from payload, and camera activation sequencing.
+          </p>
+          <div class="project-tags">
+            <span>STM32</span><span>Bare-Metal C</span><span>IMU</span><span>GPS Telemetry</span><span>Pyro</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <h3>Board Design</h3>
+          <ul>
+            <li>Altium Designer</li>
+            <li>Schematic capture</li>
+            <li>Multilayer &amp; rigid-flex layout</li>
+            <li>Controlled impedance &amp; stackup</li>
+            <li>DFM / DFA review</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Power &amp; Simulation</h3>
+          <ul>
+            <li>Buck / boost regulators</li>
+            <li>Low-noise LDO &amp; references</li>
+            <li>LTspice simulation</li>
+            <li>MATLAB / Simulink</li>
+            <li>Derating analysis</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Validation &amp; Test</h3>
+          <ul>
+            <li>Python test automation</li>
+            <li>Hardware-in-the-loop (HIL)</li>
+            <li>Oscilloscope &amp; logic analyzer</li>
+            <li>VNA &amp; electronic load</li>
+            <li>Rework &amp; bring-up</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Platforms</h3>
+          <ul>
+            <li>ARM Cortex-M (STM32)</li>
+            <li>RP2350 / RP2040</li>
+            <li>PolarFire SoC FPGA</li>
+            <li>ESP32-S3</li>
+            <li>Teensy 4.1</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Interfaces</h3>
+          <ul>
+            <li>PCIe, Ethernet (10GBASE-T1)</li>
+            <li>CAN, RS-422, RS-232</li>
+            <li>SPI / I2C / UART</li>
+            <li>MIPI DSI, SDIO</li>
+            <li>LoRa (SX1262)</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul>
+            <li>C / C++</li>
+            <li>Python</li>
+            <li>VHDL</li>
+            <li>ARM Assembly</li>
+            <li>MATLAB &amp; SQL</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact-inner">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="contact-sub">
+        I'm open to full-time roles and internship opportunities in hardware engineering,
+        embedded systems, and aerospace electronics.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:nbj5@pitt.edu" class="btn">nbj5@pitt.edu</a>
+        <a href="https://linkedin.com/in/noel-johnbosco" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://github.com/noeljb2" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+      <p class="contact-phone">(484) 524-3583 &nbsp;·&nbsp; U.S. Citizen &nbsp;·&nbsp; ITAR Certified</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Noel Johnbosco &copy; 2026 &nbsp;·&nbsp; Electrical Engineering @ Pitt</p>
+  </footer>
+
+  <!-- 3D VIEWER MODAL -->
+  <div id="viewer-modal">
+    <div class="viewer-box">
+      <div class="viewer-header">
+        <h3 id="viewer-title">3D Board View</h3>
+        <button class="viewer-close" onclick="close3DViewer()">✕</button>
+      </div>
+      <div id="three-canvas-wrapper">
+        <canvas id="three-canvas"></canvas>
+        <div class="viewer-loading" id="viewer-loading">
+          <div class="spinner"></div>
+          <span id="loading-label">Loading OpenCASCADE…</span>
+        </div>
+      </div>
+      <div class="viewer-hint">Left-drag: rotate &nbsp;·&nbsp; Right-drag / scroll: zoom &nbsp;·&nbsp; Middle-drag: pan</div>
+    </div>
+  </div>
+
+  <!-- Three.js via CDN -->
+  <script async src="https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/js/controls/OrbitControls.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
