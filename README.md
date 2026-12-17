@@ -9,15 +9,15 @@ Noel Johnbosco's hardware portfolio: flight hardware, test-stand DAQs and embedd
 A quiet, light design: off-white paper, ink type, one copper accent. Newsreader for display, Inter for reading, JetBrains Mono only for real engineering data.
 
 - **Chapter openers.** Each featured board opens with a pinned, scroll-driven scene: the title gives way, the board rises edge-on and turns to face you, comes apart, and hairline callouts name the parts that matter.
-- **Airbrakes controller feature.** A sticky, step-by-step story of one system end to end: the board, the bare-metal firmware, the Simulink model and the Python hardware-in-the-loop rig.
+- **Airbrakes controller feature.** A sticky, step-by-step story of one system end to end: the board, the bare-metal firmware, the Simulink model and the Python hardware-in-the-loop rig, then the board in 3D and the rocket on the pad.
 - **Play it (Labubu Bop It).** The game firmware ported line for line: the real board sits behind the screen in the printed shell, the right ear is the pot (wired down to the board), and you tilt and yell to play. Every ADC, I²C, I²S, UART and SPI transaction lights the parts it uses, with byte-exact DFPlayer frames in a bus log.
-- **Live 3D boards.** The CM5 carrier, the Bop It (Labubu edition), the Christmas tree and the liquid-engine ground station are loaded from their real Altium STEP exports. The CM5 and Christmas tree surfaces (mask, copper, pads, silkscreen) are rendered from their Gerber X2 files. You can orbit, explode the assembly, X-ray the board, cut a section, measure between parts and toggle the enclosure. Click any part to see its designator, footprint and notes, or search the parts list.
+- **Live 3D boards.** The CM5 carrier, the Bop It (Labubu edition), the airbrakes controller, the Christmas tree and the liquid-engine ground station are loaded from their real Altium STEP exports. The CM5, airbrakes and Christmas tree surfaces (mask, copper, pads, silkscreen) are rendered from their Gerber X2 files. You can orbit, explode the assembly, X-ray the board, cut a section, measure between parts and toggle the enclosure. Click any part to see its designator, footprint and notes, or search the parts list.
 - **Layer viewer.** The Bop It copper, silk, mech and drill layers come from the vector Altium PCB print, with pan, zoom and flip-to-bottom.
 - **TSE V4 explorer.** Hotspots on the render, labelled from the board's own silkscreen.
 - **Interactive block diagrams** for each board. Hover or tap a block to trace its signal and power paths.
 - **DAQ scope.** The static-fire thrust curve, with a cursor readout and running impulse.
 - **Not pictured.** Blank fab-drawing plates for NASA Goddard and Hellbender Robotics boards that stay with those programs.
-- **Extras:** schematic galleries with a zoomable lightbox, a command palette (<kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> or <kbd>/</kbd>), and deep links to each viewer (`#3d-cm5`, `#3d-bopit`, `#3d-gs`).
+- **Extras:** schematic galleries with a zoomable lightbox, a command palette (<kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> or <kbd>/</kbd>), and deep links to each viewer (`#3d-cm5`, `#3d-bopit`, `#3d-airbrakes`, `#3d-gs`).
 
 The page works on touch devices, keyboard only, and with reduced motion turned on.
 
