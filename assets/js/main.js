@@ -145,7 +145,7 @@ function initIndexPreview() {
   const rows = $$('.index-row[data-preview]', list);
   const box = document.createElement('div');
   box.className = 'index-preview'; box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = rows.map(r => `<img src="${r.dataset.preview}" alt="" decoding="async" />`).join('');
+  box.innerHTML = rows.map(r => `<img src="${r.dataset.preview}" alt="" decoding="async"${r.dataset.fit === 'contain' ? ' class="is-contain"' : ''} />`).join('');
   document.body.appendChild(box);
   const imgs = $$('img', box);
   const qx = gsap.quickTo(box, 'x', { duration: 0.6, ease: 'power3' }), qy = gsap.quickTo(box, 'y', { duration: 0.6, ease: 'power3' });
@@ -286,6 +286,7 @@ function lazy(selector, loader, margin = '700px') {
 function initModules() {
   lazy('[data-stage]', el => import('./stage.js').then(m => m.initStage(el)), '900px');
   lazy('[data-artwork]', el => import('./artwork.js').then(m => m.initArtwork(el)));
+  lazy('[data-labubu]', el => import('./labubu.js').then(m => m.initLabubu(el)), '600px');
   // diagrams are built up front (cheap) so their height never shifts the page mid-scroll; the intro still waits for view
   if ($('[data-diagram]')) import('./diagram.js').then(m => { $$('[data-diagram]').forEach(el => m.initDiagram(el)); ScrollTrigger.refresh(); });
   lazy('[data-scope]', el => import('./scope.js').then(m => m.initScope(el)), '300px');

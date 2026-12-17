@@ -162,7 +162,7 @@ export class BoardViewer extends EventTarget {
     this.measure = { points: [], group: new Group() };
     this.scene.add(this.measure.group);
 
-    if (opts.interactive !== false) this._bindPointer();
+    if (opts.interactive !== false && opts.picking !== false) this._bindPointer();
     this._ro = new ResizeObserver(() => this.resize());
     this._ro.observe(container);
     this.resize();
@@ -212,8 +212,9 @@ export class BoardViewer extends EventTarget {
       this.boardNode = boardNode;
     }
 
-    // component registry
-    for (const node of pcb.children) {
+    // component registry (display-only models, exported without designators, skip it: no picking or explode)
+    this.partNodes = pcb.children.filter(n => n !== boardNode);
+    for (const node of cfg.display ? [] : pcb.children) {
       if (node === boardNode) continue;
       const box = new Box3().setFromObject(node);
       if (box.isEmpty()) continue;
@@ -266,7 +267,7 @@ export class BoardViewer extends EventTarget {
       const m = new Mesh(geo, new MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, roughness: 0.6, metalness: 0, envMapIntensity: 0.28, side, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
       m.position.set((b.min.x + b.max.x) / 2, y, (b.min.z + b.max.z) / 2);
       m.renderOrder = 2; m.userData.isBoard = true; m.userData.art = true;
-      this.scene.add(m);
+      this.root.add(m); // root-local == world at load time; follows the board if a scene moves it
       return m;
     };
     const [top, bottom] = await Promise.all([
@@ -330,7 +331,7 @@ export class BoardViewer extends EventTarget {
   }
   applyLayers() {
     const L = this.state.layers;
-    for (const c of this.components) c.node.visible = L.parts;
+    for (const n of this.partNodes || []) n.visible = L.parts;
     if (this.art) { if (this.art.top) this.art.top.visible = L.top && !this.extraOn; if (this.art.bottom) this.art.bottom.visible = L.bottom && !this.extraOn; }
     this.invalidate();
   }
@@ -370,7 +371,7 @@ export class BoardViewer extends EventTarget {
     const dirs = {
       iso: new Vector3(0.62, 0.78, 0.95),
       top: new Vector3(0, 1, 0.0001),
-      bottom: new Vector3(0, -1, 0.0001),
+      bottom: new Vector3(0, -1, -0.0001), // camera roll that keeps the back's silkscreen upright
       front: new Vector3(0, 0.18, 1),
       side: new Vector3(1, 0.18, 0),
     };
@@ -468,6 +469,14 @@ export class BoardViewer extends EventTarget {
       }
     });
     this.invalidate();
+  }
+  /** Light a part by designator (used by scenes that narrate the board, e.g. the Labubu game). */
+  glow(des, on, color = 0xc47a3f) {
+    const comp = this.byName.get(String(des).toUpperCase());
+    if (!comp || comp === this.selected) return;
+    if (!!comp.glowing === on) return;
+    comp.glowing = on;
+    this._setHighlight(comp, on, color);
   }
   hover(comp) {
     if (comp === this.hovered) return;

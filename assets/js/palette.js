@@ -17,10 +17,12 @@ const COMMANDS = [
   { t: 'Open CM5 carrier in 3D', k: 'viewer', i: '3D', run: viewer('cm5'), q: 'compute module raspberry pi model step' },
   { t: 'Open Bop It board in 3D', k: 'viewer', i: '3D', run: viewer('bopit'), q: 'labubu esp32 model step' },
   { t: 'Open ground station in 3D', k: 'viewer', i: '3D', run: viewer('gs'), q: 'liquid engine stm32 lora model step' },
+  { t: 'Open Christmas tree board in 3D', k: 'viewer', i: '3D', run: viewer('xmas'), q: 'xmas ornament esp32 leds oled' },
   { t: 'Airbrakes controller', k: 'board', i: '01', run: go('#airbrakes'), q: 'stm32 simulink hil rocket drag proudest' },
   { t: 'TSE V4: test stand electronics', k: 'board', i: '02', run: go('#tse'), q: 'daq rp2350 ad7190 static fire thrust' },
   { t: 'CM5 carrier board', k: 'board', i: '03', run: go('#cm5'), q: 'pcie ethernet dsi compute module' },
   { t: 'Bop It: Labubu edition', k: 'board', i: '04', run: go('#bopit'), q: 'junior design esp32' },
+  { t: 'Play the Labubu Bop It', k: 'board', i: '▶', run: go('[data-labubu]', -60), q: 'game labubu twist scream tilt firmware simulator play' },
   { t: 'Bop It layer viewer (copper + silk)', k: 'board', i: 'L', run: go('.artwork-panel', -76), q: 'gerber artwork layers copper' },
   { t: 'Thrust curve capture', k: 'data', i: 'F', run: go('.scope-panel', -76), q: 'static fire scope plot' },
   { t: 'Selected work', k: 'section', i: 'W', run: go('#work'), q: 'boards projects index' },
@@ -38,6 +40,7 @@ const COMMANDS = [
   { t: 'Download CM5 carrier STEP', k: 'file', i: '↓', run: () => dl('models/cm5_carrier.step'), q: 'cad 3d' },
   { t: 'Download Bop It STEP', k: 'file', i: '↓', run: () => dl('models/bop_it.step'), q: 'cad 3d' },
   { t: 'Download ground station STEP', k: 'file', i: '↓', run: () => dl('models/ground_station.step'), q: 'cad 3d' },
+  { t: 'Download Christmas tree STEP', k: 'file', i: '↓', run: () => dl('models/xmas.step'), q: 'cad 3d xmas' },
 ];
 function dl(href) { const a = document.createElement('a'); a.href = href; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); }
 

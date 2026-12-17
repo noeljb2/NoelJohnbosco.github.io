@@ -82,7 +82,7 @@
         <ol class="index reveal">
           <li><a class="index-row" href="#airbrakes" data-preview="assets/img/ab-action-800.webp"><span class="index-num">01</span><span class="index-name">Airbrakes Controller</span><span class="index-desc">Active drag for a 12-foot rocket, from PCB to firmware to test rig</span><span class="index-meta">SOAR · 4-layer</span><span class="index-go" aria-hidden="true">↓</span></a></li>
           <li><a class="index-row" href="#tse" data-preview="assets/img/tse-render.webp"><span class="index-num">02</span><span class="index-name">TSE V4</span><span class="index-desc">Test-stand data acquisition and wireless ignition</span><span class="index-meta">SOAR · 2026–27</span><span class="index-go" aria-hidden="true">↓</span></a></li>
-          <li><a class="index-row" href="#cm5" data-preview="assets/img/cm5-render.webp"><span class="index-num">03</span><span class="index-name">CM5 Carrier</span><span class="index-desc">A Compute Module 5 carrier for a field monitor</span><span class="index-meta">4-layer · controlled impedance</span><span class="index-go" aria-hidden="true">↓</span></a></li>
+          <li><a class="index-row" href="#cm5" data-preview="assets/img/cm5-cut.webp" data-fit="contain"><span class="index-num">03</span><span class="index-name">CM5 Carrier</span><span class="index-desc">A Compute Module 5 carrier for a field monitor</span><span class="index-meta">4-layer · controlled impedance</span><span class="index-go" aria-hidden="true">↓</span></a></li>
           <li><a class="index-row" href="#bopit" data-preview="assets/img/bopit-labubu-600.webp"><span class="index-num">04</span><span class="index-name">Bop It</span><span class="index-desc">A reaction game built into a 3D-printed Labubu</span><span class="index-meta">ECE 1895 · Spring 2026</span><span class="index-go" aria-hidden="true">↓</span></a></li>
         </ol>
         <p class="index-foot reveal"><strong>10+</strong> boards brought up so far, and some belong to programs I can't show. <a class="link" href="#unlisted">What's not pictured</a></p>
@@ -188,8 +188,8 @@
           <div class="card-thumbs feature-thumbs">
             <button data-lightbox="ab" data-caption="Top-down render"><img src="assets/img/ab-topdown.webp" alt="Top-down render of the round airbrakes PCB" loading="lazy" /></button>
             <button data-lightbox="ab" data-caption="Assembled board"><img src="assets/img/ab-photo.webp" alt="Assembled airbrakes PCB" loading="lazy" /></button>
-            <button data-lightbox="ab" data-caption="Top copper"><img src="assets/img/ab-top.webp" alt="Top copper layer" loading="lazy" /></button>
-            <button data-lightbox="ab" data-caption="Bottom copper"><img src="assets/img/ab-bottom.webp" alt="Bottom copper layer" loading="lazy" /></button>
+            <button data-lightbox="ab" data-caption="Front, rendered from the Gerber files"><img src="assets/img/ab-gerber-top.webp" alt="Front of the round airbrakes board: copper, pads and silkscreen" loading="lazy" /></button>
+            <button data-lightbox="ab" data-caption="Back, rendered from the Gerber files"><img src="assets/img/ab-gerber-bottom.webp" alt="Back of the airbrakes board: ground pour and vias" loading="lazy" /></button>
             <button data-lightbox="ab" data-caption="MCU and sensors schematic"><img src="assets/img/ab-sch.webp" alt="Schematic sheet with the STM32F411, LSM6DSOX and BMP581" loading="lazy" /></button>
           </div>
           <ul class="board-facts">
@@ -290,7 +290,7 @@
     <!-- ---------------------------------------------------- CM5 -->
     <article class="board" id="cm5" aria-labelledby="cm5-title">
       <div class="chapter" data-chapter="cm5">
-        <div class="chapter-visual"><img class="chapter-poster" src="assets/img/cm5-cut.webp" alt="" width="738" height="494" decoding="async" /></div>
+        <div class="chapter-visual"><img class="chapter-poster" src="assets/img/cm5-cut.webp" alt="" width="866" height="475" decoding="async" /></div>
         <div class="chapter-hero">
           <p class="chapter-num">03</p>
           <h2 class="chapter-title" id="cm5-title">CM5 Carrier</h2>
@@ -381,6 +381,70 @@
             <li><span>Source</span><span><a href="https://github.com/noeljb2/Junior_Design_PCB" target="_blank" rel="noopener">Design archive</a></span></li>
           </ul>
         </div>
+        <section class="play reveal" data-labubu aria-labelledby="play-title">
+          <div class="play-head">
+            <div>
+              <h3 class="play-title" id="play-title">Play it</h3>
+              <p class="play-sub">The game loop from the firmware, line for line, running on the real board inside the real shell. Twist the ear to start, then do what it says. Every read and write lights the parts and buses it uses.</p>
+            </div>
+            <div class="play-tools">
+              <button class="pill" type="button" data-play="demo" aria-pressed="false">Demo</button>
+              <button class="pill" type="button" data-play="xray" aria-pressed="true">X-ray</button>
+              <button class="pill" type="button" data-play="sound" aria-pressed="false">Voice</button>
+              <button class="pill" type="button" data-play="reset">Reset</button>
+            </div>
+          </div>
+          <div class="play-grid">
+            <div class="play-stage">
+              <p class="play-voice" aria-live="polite"></p>
+              <div class="play-labels" aria-hidden="true"></div>
+              <p class="play-load">Loading the Labubu…</p>
+              <p class="play-hint" aria-hidden="true">Drag the right ear to twist it · drag anywhere else to turn the figure</p>
+            </div>
+            <div class="play-side">
+              <figure class="play-lcd">
+                <canvas width="320" height="240" role="img" aria-label="The game's LCD screen"></canvas>
+                <figcaption>ILI9341 · 320 × 240 · SPI</figcaption>
+                <span class="vh play-lcd-text" aria-live="polite"></span>
+              </figure>
+              <div class="play-ctl">
+                <div class="ctl" data-ctl="twist">
+                  <div class="ctl-head"><b>Twist</b><span>Pot P1 → GPIO6 ADC</span></div>
+                  <div class="ctl-row">
+                    <div class="dial" role="slider" tabindex="0" aria-label="Ear angle, in degrees" aria-valuemin="-150" aria-valuemax="150" aria-valuenow="0">
+                      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" class="dial-ring"/><circle cx="32" cy="32" r="21" class="dial-cap"/><g class="dial-hand"><line x1="32" y1="32" x2="32" y2="10"/></g></svg>
+                    </div>
+                    <div class="meter" data-meter="adc"><i></i></div>
+                    <output data-out="adc">2048</output>
+                  </div>
+                </div>
+                <div class="ctl" data-ctl="tilt">
+                  <div class="ctl-head"><b>Tilt</b><span>BNO055 roll → I²C 0x28</span></div>
+                  <div class="ctl-row">
+                    <input type="range" min="-60" max="60" step="1" value="0" aria-label="Tilt the figure (roll angle, degrees)" />
+                    <div class="meter meter--center" data-meter="roll"><i></i><b class="mark" style="left:31.7%"></b><b class="mark" style="left:68.3%"></b></div>
+                    <output data-out="roll">+0.0°</output>
+                  </div>
+                  <button class="linkish" type="button" data-play="motion" aria-pressed="false" hidden>Use your phone's tilt</button>
+                </div>
+                <div class="ctl" data-ctl="scream">
+                  <div class="ctl-head"><b>Yell</b><span>PDM mic → J4 → I²S</span></div>
+                  <div class="ctl-row">
+                    <button class="hold" type="button" data-play="yell">Hold to yell</button>
+                    <div class="meter" data-meter="rms"><i></i><b class="mark" style="left:40%"></b></div>
+                    <output data-out="rms">0</output>
+                  </div>
+                  <button class="linkish" type="button" data-play="mic" aria-pressed="false">Use your microphone</button>
+                </div>
+              </div>
+              <ol class="play-states" aria-label="Firmware state"></ol>
+              <p class="play-stats"></p>
+              <ol class="play-log" aria-label="Bus traffic"></ol>
+            </div>
+          </div>
+          <p class="fineprint">The voice lines are the ones recorded on the SD card. With Voice on, your browser reads them aloud. Thresholds and timing are the firmware's: a twist is a 300-count ADC change, a yell is a PDM RMS above 800, and a tilt is two 22° sides with 8° hysteresis. The window starts at 4 s and shrinks 12% every five hits. The board's position inside the shell is approximate.</p>
+        </section>
+
         <div class="stage reveal" data-stage="bopit">
           <img class="stage-poster" src="assets/img/bopit-render.webp" alt="3D render of the Bop It PCB" width="575" height="352" loading="lazy" decoding="async" />
         </div>
@@ -463,9 +527,25 @@
       <div class="container">
         <header class="section-head">
           <h2 class="section-title" id="builds-title" data-split>More builds</h2>
-          <p class="section-lede reveal">Ground stations, recovery firmware and the boards I learned on.</p>
+          <p class="section-lede reveal">A Christmas board, ground stations, recovery firmware and the boards I learned on.</p>
         </header>
         <div class="cards">
+          <article class="card reveal">
+            <button class="card-media card-media--contain" data-open-viewer="xmas" aria-label="Open the Christmas tree board in 3D"><img src="assets/img/xmas-3d.webp" alt="3D model of a tree-shaped PCB with an ESP32-S3 module and an OLED display" loading="lazy" width="734" height="734" /></button>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">New</span><span>2-layer · ESP32-S3</span></div>
+              <h3>Christmas Tree</h3>
+              <p>A tree-shaped ornament board. An ESP32-S3 drives twelve red and green LEDs and a small I²C OLED. USB-C charges a single-cell Li-ion pack through an MCP73831, with a P-FET power path, battery-voltage sensing and an AP2112K for the 3.3&nbsp;V rail. The back says Merry Christmas.</p>
+              <ul class="chips"><li>ESP32-S3</li><li>12 LEDs</li><li>I²C OLED</li><li>Li-ion charging</li><li>USB-C</li></ul>
+              <div class="card-thumbs">
+                <button data-lightbox="xmas" data-caption="Front, rendered from the Gerber files"><img src="assets/img/xmas-top.webp" alt="Front of the tree-shaped board: copper, pads and silkscreen" loading="lazy" /></button>
+                <button data-lightbox="xmas" data-caption="Back, rendered from the Gerber files"><img src="assets/img/xmas-bottom.webp" alt="Back of the board with snowflakes and a Merry Christmas message" loading="lazy" /></button>
+                <button data-lightbox="xmas" data-full="assets/img/xmas-sch.webp" data-caption="Schematic: ESP32-S3, LEDs, charger and power path"><img src="assets/img/xmas-sch-sm.webp" alt="Schematic of the Christmas tree board" loading="lazy" /></button>
+              </div>
+              <div class="card-links"><button class="link" type="button" data-open-viewer="xmas">Open in 3D</button><span class="muted small">Designed December 2026</span></div>
+            </div>
+          </article>
+
           <article class="card reveal">
             <button class="card-media" data-lightbox="gs" data-caption="Ground station deployed at a liquid-engine static fire"><img src="assets/img/gs-field.webp" alt="Liquid engine test stand in a field with the ground station" loading="lazy" width="511" height="383" /></button>
             <div class="card-body">

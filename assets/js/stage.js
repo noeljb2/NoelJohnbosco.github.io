@@ -8,7 +8,9 @@ import { $, $$, h, icons, app, coarsePointer, reduceMotion, toast, onVisible } f
 const TPS = 'Synchronous buck converter. The schematic part is a TPS56339; the 3D body is a generic SOT-23-6.';
 export const BOARDS = {
   cm5: {
-    key: 'cm5', title: 'CM5 Carrier', short: 'CM5', model: 'assets/models/cm5_carrier.glb', mask: '#0d4a28', step: 'models/cm5_carrier.step', stepSize: '22 MB',
+    key: 'cm5', title: 'CM5 Carrier', short: 'CM5', model: 'assets/models/cm5_carrier.glb', mask: '#1d4f9c', step: 'models/cm5_carrier.step', stepSize: '22 MB',
+    // copper, mask and silkscreen rendered from the Gerber X2 outputs
+    artwork: { top: 'assets/boards/cm5/top.webp', bottom: 'assets/boards/cm5/bottom.webp', topSm: 'assets/boards/cm5/top-2k.webp', bottomSm: 'assets/boards/cm5/bottom-2k.webp' },
     rename: { 3: 'JST' },
     notes: {
       U1: { p: 'Raspberry Pi Compute Module 5', n: 'The system-on-module footprint. The CM5 mates through two 100-pin board-to-board connectors.', k: 'Module' },
@@ -45,6 +47,11 @@ export const BOARDS = {
       SW2: { p: 'Tactile switch', n: 'Reset (EN) button.' }, SW3: { p: 'Tactile switch', n: 'BOOT button for ESP32-S3 download mode.' },
       D1: { n: 'Green 3V3 power indicator.' },
     },
+  },
+  xmas: {
+    // exported without designators, so it is shown as a display model: no part picking or explode
+    key: 'xmas', title: 'Christmas Tree', short: 'XMAS', model: 'assets/models/xmas.glb', mask: '#11603a', step: 'models/xmas.step', stepSize: '10 MB', display: true,
+    artwork: { top: 'assets/boards/xmas/top.webp', bottom: 'assets/boards/xmas/bottom.webp', topSm: 'assets/boards/xmas/top-2k.webp', bottomSm: 'assets/boards/xmas/bottom-2k.webp' },
   },
   gs: {
     key: 'gs', title: 'Liquid Engine Ground Station', short: 'GS', model: 'assets/models/ground_station.glb', mask: '#0d4a28', step: 'models/ground_station.step', stepSize: '13 MB',
@@ -142,7 +149,7 @@ class Stage {
         <button class="sbtn" type="button" data-act="full" aria-label="Fullscreen viewer" title="Fullscreen (F)">${icons.full}</button>
       </div>
       <div class="stage-load"><span data-load-text>Loading model</span><div class="stage-load-bar"><span></span></div></div>
-      <div class="stage-hint">${this.touch ? 'Drag to orbit · pinch to zoom · two fingers to pan · tap a part' : 'Drag to orbit · right-drag to pan · Ctrl/⌘ + scroll to zoom · click a part'}</div>
+      <div class="stage-hint">${(this.touch ? 'Drag to orbit · pinch to zoom · two fingers to pan' : 'Drag to orbit · right-drag to pan · Ctrl/⌘ + scroll to zoom') + (c.display ? '' : this.touch ? ' · tap a part' : ' · click a part')}</div>
       <div class="stage-zoomhint" aria-hidden="true">Hold <kbd>Ctrl</kbd> / <kbd>⌘</kbd> and scroll to zoom</div>
       <div class="stage-measure" aria-live="polite"></div>
       <button class="sbtn sbtn--primary stage-tap" type="button" data-act="full">${icons.cube}<span>Tap to explore in 3D</span></button>
@@ -286,7 +293,8 @@ class Stage {
     }
     this.loaded = true;
     this.el.classList.add('is-loaded');
-    $('[data-count]', this.ui).textContent = `${v.components.length} parts · live STEP model`;
+    if (this.cfg.display) this.el.classList.add('is-display');
+    $('[data-count]', this.ui).textContent = this.cfg.display ? 'live STEP model' : `${v.components.length} parts · live STEP model`;
     this.renderParts('');
     this.sync();
     if (this.full) { v.setView('iso', 0); this.maybeIntro(true); }
@@ -372,11 +380,11 @@ class Stage {
     const k = e.key.toLowerCase();
     const map = { 1: 'iso', 2: 'top', 3: 'bottom', 4: 'side' };
     if (map[k]) { v.setView(map[k]); }
-    else if (k === 'e') { const to = v.state.explode > 0.5 ? 0 : 1; v.setExplode(to); this.explode.value = to * 100; this.fill(this.explode); if (!v.selected) v.refit(); }
+    else if (k === 'e' && !this.cfg.display) { const to = v.state.explode > 0.5 ? 0 : 1; v.setExplode(to); this.explode.value = to * 100; this.fill(this.explode); if (!v.selected) v.refit(); }
     else if (k === 'x') this.act('xray');
     else if (k === 'm') this.act('measure');
     else if (k === 'r') this.act('rotate');
-    else if (k === 'p') this.act('parts');
+    else if (k === 'p' && !this.cfg.display) this.act('parts');
     else if (k === 'f') this.act('full');
     else if (e.key === 'Escape') {
       if (this.menu.classList.contains('is-on')) this.toggleMenu(false);
