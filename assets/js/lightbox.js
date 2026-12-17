@@ -17,9 +17,13 @@ function srcOf(el) {
   const im = el.tagName === 'IMG' ? el : $('img', el);
   return el.dataset.full || (im && (im.currentSrc || im.src)) || '';
 }
-function captionOf(el) {
+function altOf(el) {
   const im = el.tagName === 'IMG' ? el : $('img', el);
-  return el.dataset.caption || (im && im.alt) || '';
+  return (im && im.alt) || el.dataset.caption || '';
+}
+// visible caption: data-caption when present (an empty one means none), else the alt text
+function captionOf(el) {
+  return el.hasAttribute('data-caption') ? el.dataset.caption : altOf(el);
 }
 
 export function openFrom(el) {
@@ -48,7 +52,7 @@ function show(i) {
   reset(false);
   img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
   img.src = srcOf(el);
-  img.alt = captionOf(el);
+  img.alt = altOf(el);
   cap.textContent = captionOf(el);
   count.textContent = items.length > 1 ? `${String(index + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}` : '';
   // preload neighbours

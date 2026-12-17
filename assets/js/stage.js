@@ -48,6 +48,11 @@ export const BOARDS = {
       D1: { n: 'Green 3V3 power indicator.' },
     },
   },
+  airbrakes: {
+    // exported without designators, so it is shown as a display model: no part picking or explode
+    key: 'airbrakes', title: 'Airbrakes Controller', short: 'AIRBRAKES', model: 'assets/models/airbrakes.glb', mask: '#12632f', step: 'models/airbrakes.step', stepSize: '16 MB', display: true,
+    artwork: { top: 'assets/boards/airbrakes/top.webp', bottom: 'assets/boards/airbrakes/bottom.webp', topSm: 'assets/boards/airbrakes/top-2k.webp', bottomSm: 'assets/boards/airbrakes/bottom-2k.webp' },
+  },
   xmas: {
     // exported without designators, so it is shown as a display model: no part picking or explode
     key: 'xmas', title: 'Christmas Tree', short: 'XMAS', model: 'assets/models/xmas.glb', mask: '#11603a', step: 'models/xmas.step', stepSize: '10 MB', display: true,

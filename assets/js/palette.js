@@ -17,6 +17,7 @@ const COMMANDS = [
   { t: 'Open CM5 carrier in 3D', k: 'viewer', i: '3D', run: viewer('cm5'), q: 'compute module raspberry pi model step' },
   { t: 'Open Bop It board in 3D', k: 'viewer', i: '3D', run: viewer('bopit'), q: 'labubu esp32 model step' },
   { t: 'Open ground station in 3D', k: 'viewer', i: '3D', run: viewer('gs'), q: 'liquid engine stm32 lora model step' },
+  { t: 'Open airbrakes controller in 3D', k: 'viewer', i: '3D', run: viewer('airbrakes'), q: 'airbrakes soar rocket stm32 round board' },
   { t: 'Open Christmas tree board in 3D', k: 'viewer', i: '3D', run: viewer('xmas'), q: 'xmas ornament esp32 leds oled' },
   { t: 'Airbrakes controller', k: 'board', i: '01', run: go('#airbrakes'), q: 'stm32 simulink hil rocket drag proudest' },
   { t: 'TSE V4: test stand electronics', k: 'board', i: '02', run: go('#tse'), q: 'daq rp2350 ad7190 static fire thrust' },
@@ -40,6 +41,7 @@ const COMMANDS = [
   { t: 'Download CM5 carrier STEP', k: 'file', i: '↓', run: () => dl('models/cm5_carrier.step'), q: 'cad 3d' },
   { t: 'Download Bop It STEP', k: 'file', i: '↓', run: () => dl('models/bop_it.step'), q: 'cad 3d' },
   { t: 'Download ground station STEP', k: 'file', i: '↓', run: () => dl('models/ground_station.step'), q: 'cad 3d' },
+  { t: 'Download airbrakes controller STEP', k: 'file', i: '↓', run: () => dl('models/airbrakes.step'), q: 'cad 3d airbrakes rocket' },
   { t: 'Download Christmas tree STEP', k: 'file', i: '↓', run: () => dl('models/xmas.step'), q: 'cad 3d xmas' },
 ];
 function dl(href) { const a = document.createElement('a'); a.href = href; a.download = ''; document.body.appendChild(a); a.click(); a.remove(); }

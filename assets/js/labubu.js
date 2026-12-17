@@ -410,18 +410,19 @@ export async function initLabubu(root) {
     // the ear twists about its own long axis, through its base, where the pot sits
     const meta = { pivot: new Vector3(23.73, 228.287, 3.427), axis: new Vector3(0.2351, 0.9624, 0.1364).normalize() };
     earAxis = meta.axis;
-    // P1 is the ear: its shaft (+X on the board) runs up the ear's axis. Seat the board there first,
-    // lift the pot off it into the head, then stand the board behind the screen.
+    // P1 (an RV16AF, shaft straight up from the board at x 56.85, z -11.6) is the ear's pot: its shaft runs up
+    // the ear's axis, legs hanging down. Seat the board around it, lift the pot off into the head, then
+    // stand the board behind the screen.
     const p1 = viewer.byName.get('P1');
-    const tip = new Vector3(p1.box.max.x, (p1.box.min.y + p1.box.max.y) / 2, (p1.box.min.z + p1.box.max.z) / 2);
-    const xw = meta.axis.clone();
-    const yw = new Vector3(0, 0, 1).addScaledVector(xw, -xw.z).normalize();
+    const tip = new Vector3(56.85, p1.box.max.y, (p1.box.min.z + p1.box.max.z) / 2);
+    const yw = meta.axis.clone();
+    const xw = new Vector3(1, 0, 0).addScaledVector(yw, -yw.x).normalize();   // legs face into the head
     const zw = new Vector3().crossVectors(xw, yw);
     const R = new Matrix4().makeBasis(xw, yw, zw);
     const board = viewer.root;
     figure.add(board);
     board.quaternion.setFromRotationMatrix(R);
-    board.position.copy(meta.pivot).addScaledVector(xw, 4).sub(tip.clone().applyMatrix4(R));
+    board.position.copy(meta.pivot).addScaledVector(yw, 6).sub(tip.clone().applyMatrix4(R));
     board.updateMatrixWorld(true);
     viewer.components.splice(viewer.components.indexOf(p1), 1);
     figure.attach(p1.node);
@@ -432,11 +433,11 @@ export async function initLabubu(root) {
     board.position.set(-2, 64, 26);
     board.updateMatrixWorld(true);
     const pads = LEGS.map(z => board.localToWorld(new Vector3(40.8, -1.8, z)));
-    // three wires, pot to pads, up behind the board and through the neck
+    // three wires, pot legs to pads, down through the neck and in behind the board
     const wires = pins.map((pin, i) => {
       const o = (i - 1) * 2.4;
       const curve = new CatmullRomCurve3([
-        pin, pin.clone().add(new Vector3(0, -12, -5)), new Vector3(27 + o, 112, -5),
+        pin, pin.clone().add(new Vector3(0, -12, 0)), new Vector3(16, 112, -4 + o),
         pads[i].clone().add(new Vector3(0, 4, -8)), pads[i],
       ], false, 'centripetal');
       const color = ['#b5452b', '#2f5fa8', '#2a2622'][i];
