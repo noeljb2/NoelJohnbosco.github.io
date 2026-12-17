@@ -18,6 +18,16 @@ const ease = t => 1 - Math.pow(1 - t, 3);
 const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOutBack = t => { const c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 
+// phones and low-memory devices get the half-size board artwork (4096 px textures can exhaust iOS WebGL memory)
+const SMALL = typeof matchMedia === 'function' && (matchMedia('(max-width: 900px), (pointer: coarse)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 4));
+// textures are decoded once and shared by every viewer of the same board
+const texCache = new Map();
+const texLoader = new TextureLoader();
+function loadTexture(url) {
+  if (!texCache.has(url)) texCache.set(url, new Promise((res, rej) => texLoader.load(url, res, undefined, rej)).catch(err => { texCache.delete(url); throw err; }));
+  return texCache.get(url);
+}
+
 const loader = new GLTFLoader();
 loader.setMeshoptDecoder(MeshoptDecoder);
 const cache = new Map();
@@ -152,7 +162,7 @@ export class BoardViewer extends EventTarget {
     this.measure = { points: [], group: new Group() };
     this.scene.add(this.measure.group);
 
-    if (opts.interactive !== false) this._bindPointer();
+    if (opts.interactive !== false && opts.picking !== false) this._bindPointer();
     this._ro = new ResizeObserver(() => this.resize());
     this._ro.observe(container);
     this.resize();
@@ -202,8 +212,9 @@ export class BoardViewer extends EventTarget {
       this.boardNode = boardNode;
     }
 
-    // component registry
-    for (const node of pcb.children) {
+    // component registry (display-only models, exported without designators, skip it: no picking or explode)
+    this.partNodes = pcb.children.filter(n => n !== boardNode);
+    for (const node of cfg.display ? [] : pcb.children) {
       if (node === boardNode) continue;
       const box = new Box3().setFromObject(node);
       if (box.isEmpty()) continue;
@@ -247,22 +258,21 @@ export class BoardViewer extends EventTarget {
   }
 
   async _addArtwork(art) {
-    const tl = new TextureLoader();
-    const load = u => new Promise((res, rej) => tl.load(u, res, undefined, rej));
+    const pick = k => (SMALL && art[k + 'Sm']) || art[k];
     const b = this.boardBox, w = b.max.x - b.min.x, h = b.max.z - b.min.z;
     const geo = new PlaneGeometry(w, h); geo.rotateX(-Math.PI / 2);
     const make = async (url, y, side) => {
-      const tex = await load(url);
-      tex.colorSpace = SRGBColorSpace; tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
+      const tex = await loadTexture(url);
+      tex.colorSpace = SRGBColorSpace; tex.anisotropy = Math.max(tex.anisotropy, Math.min(8, this.renderer.capabilities.getMaxAnisotropy()));
       const m = new Mesh(geo, new MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, roughness: 0.6, metalness: 0, envMapIntensity: 0.28, side, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
       m.position.set((b.min.x + b.max.x) / 2, y, (b.min.z + b.max.z) / 2);
       m.renderOrder = 2; m.userData.isBoard = true; m.userData.art = true;
-      this.scene.add(m);
+      this.root.add(m); // root-local == world at load time; follows the board if a scene moves it
       return m;
     };
     const [top, bottom] = await Promise.all([
-      art.top ? make(art.top, b.max.y + 0.035, FrontSide) : null,
-      art.bottom ? make(art.bottom, b.min.y - 0.035, BackSide) : null,
+      art.top ? make(pick('top'), b.max.y + 0.035, FrontSide) : null,
+      art.bottom ? make(pick('bottom'), b.min.y - 0.035, BackSide) : null,
     ]);
     this.art = { top, bottom };
   }
@@ -321,7 +331,7 @@ export class BoardViewer extends EventTarget {
   }
   applyLayers() {
     const L = this.state.layers;
-    for (const c of this.components) c.node.visible = L.parts;
+    for (const n of this.partNodes || []) n.visible = L.parts;
     if (this.art) { if (this.art.top) this.art.top.visible = L.top && !this.extraOn; if (this.art.bottom) this.art.bottom.visible = L.bottom && !this.extraOn; }
     this.invalidate();
   }
@@ -361,7 +371,7 @@ export class BoardViewer extends EventTarget {
     const dirs = {
       iso: new Vector3(0.62, 0.78, 0.95),
       top: new Vector3(0, 1, 0.0001),
-      bottom: new Vector3(0, -1, 0.0001),
+      bottom: new Vector3(0, -1, -0.0001), // camera roll that keeps the back's silkscreen upright
       front: new Vector3(0, 0.18, 1),
       side: new Vector3(1, 0.18, 0),
     };
@@ -459,6 +469,14 @@ export class BoardViewer extends EventTarget {
       }
     });
     this.invalidate();
+  }
+  /** Light a part by designator (used by scenes that narrate the board, e.g. the Labubu game). */
+  glow(des, on, color = 0xc47a3f) {
+    const comp = this.byName.get(String(des).toUpperCase());
+    if (!comp || comp === this.selected) return;
+    if (!!comp.glowing === on) return;
+    comp.glowing = on;
+    this._setHighlight(comp, on, color);
   }
   hover(comp) {
     if (comp === this.hovered) return;
