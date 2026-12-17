@@ -1,2 +1,61 @@
 # NoelJohnbosco.github.io
-Noel Johnbosco's Portfolio
+
+Noel Johnbosco's hardware portfolio: flight hardware, test-stand DAQs and embedded systems.
+
+**Live:** https://noeljb2.github.io/NoelJohnbosco.github.io/
+
+## What's on the page
+
+- **Live 3D boards.** The CM5 carrier, the Bop It (Labubu edition) and the liquid-engine ground station are loaded from their real Altium STEP exports. You can orbit, explode the assembly, X-ray the board, cut a section, measure between parts and toggle the enclosure. Click any part to see its designator, footprint and notes, or search the parts list.
+- **Layer viewer.** The Bop It copper, silk, mech and drill layers come from the vector Altium PCB print, with pan, zoom and flip-to-bottom.
+- **TSE V4 explorer.** Hotspots on the render, labelled from the board's own silkscreen.
+- **Interactive block diagrams** for each board. Hover or tap a block to trace its signal and power paths.
+- **DAQ scope.** The static-fire thrust curve, with a cursor readout and running impulse.
+- **Extras:** schematic galleries with a zoomable lightbox, a command palette (<kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> or <kbd>/</kbd>), and deep links to each viewer (`#3d-cm5`, `#3d-bopit`, `#3d-gs`).
+
+The page works on touch devices, keyboard only, and with reduced motion turned on.
+
+## Structure
+
+```
+index.html            single page
+404.html              GitHub Pages "not found" page (links use the /NoelJohnbosco.github.io/ base)
+assets/css/site.css   design system and layout
+assets/js/            ES modules, no build step
+  main.js             smooth scroll, loader, reveals, nav, cursor, lazy module loading
+  hero.js             generative PCB background
+  stage.js viewer.js  3D board viewer (UI + three.js scene)
+  artwork.js          PCB layer viewer
+  diagram.js          block diagrams
+  scope.js            thrust plot
+  hotspots.js         TSE V4 hotspot explorer
+  lightbox.js         image viewer
+  palette.js          command palette
+assets/models/        board GLBs (meshopt-compressed, converted from the STEP files)
+assets/boards/bopit/  layer artwork (SVG) and copper/silk textures
+assets/img/           photos, renders and schematic sheets (WebP)
+assets/vendor/        three.js r187, GSAP 3 + plugins, Lenis (pre-bundled, minified)
+assets/fonts/         Space Grotesk, Inter, JetBrains Mono (self-hosted woff2)
+models/               original STEP files, linked for download
+```
+
+## Run it locally
+
+The modules need an HTTP server rather than `file://`:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open http://localhost:8080/.
+
+## Adding or updating a board
+
+1. Export a STEP from Altium. Each component's product name should be its designator.
+2. Convert it to a GLB, keeping each component as its own node named by designator, and compress it with meshopt. Put the result in `assets/models/`.
+3. Add an entry to `BOARDS` in `assets/js/stage.js`: model path, solder-mask colour, STEP link, and optional per-designator notes.
+4. Add a `<div class="stage" data-stage="key">` to `index.html`, or open it as a modal with `openViewer('key')`.
+
+## Credits
+
+[three.js](https://threejs.org) (MIT) · [GSAP](https://gsap.com) (standard no-charge license) · [Lenis](https://github.com/darkroomengineering/lenis) (MIT) · Space Grotesk, Inter and JetBrains Mono (SIL OFL 1.1).
