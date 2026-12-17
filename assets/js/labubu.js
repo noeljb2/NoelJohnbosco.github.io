@@ -10,7 +10,8 @@ import { BOARDS } from './stage.js';
 import { $, $$, reduceMotion, coarsePointer, onVisible } from './util.js';
 import {
   Group, Mesh, MeshPhysicalMaterial, MeshBasicMaterial, MeshStandardMaterial, BoxGeometry, PlaneGeometry, SphereGeometry,
-  CanvasTexture, SRGBColorSpace, LinearFilter, Vector3, Vector2, Matrix4, Box3, QuadraticBezierCurve3, BufferGeometry, Line,
+  CanvasTexture, SRGBColorSpace, LinearFilter, Vector3, Vector2, Matrix4, Box3, QuadraticBezierCurve3, CatmullRomCurve3, CurvePath,
+  TubeGeometry, BufferGeometry, Line,
   LineBasicMaterial, DoubleSide, Raycaster, MathUtils, GLTFLoader, MeshoptDecoder,
 } from '../vendor/three.min.js';
 
@@ -311,8 +312,8 @@ const BUSES = {
   adc: { from: 'P1', to: 'X1', label: 'ADC · GPIO6', color: 0x2f5fa8 },
   i2c: { from: 'U1', to: 'X1', label: 'I²C · BNO055', color: 0x2f5fa8 },
   i2s: { from: 'J4', to: 'X1', label: 'I²S · PDM mic', color: 0x2f5fa8 },
-  uart: { from: 'X1', to: 'U2', label: 'UART · DFPlayer', color: 0xc07538 },
-  spk: { from: 'U2', to: 'J3', label: 'Speaker', color: 0xc07538 },
+  uart: { from: 'X1', to: 'U2', label: 'UART · DFPlayer', color: 0xc07538, at: 0.3 },
+  spk: { from: 'U2', to: 'J3', label: 'Speaker', color: 0xc07538, at: 1 },
   spi: { from: 'X1', to: 'J5', label: 'SPI · LCD', color: 0x2f5fa8 },
 };
 const STATES = [['idle', 'Waiting'], ['countdown', 'Countdown'], ['prompt', 'Prompt'], ['wait', 'Listening'], ['result', 'Result'], ['over', 'Game over']];
@@ -406,10 +407,11 @@ export async function initLabubu(root) {
     const mat = new MeshPhysicalMaterial({ color: '#e8a90f', roughness: 0.58, metalness: 0, clearcoat: 0.12, clearcoatRoughness: 0.5, envMapIntensity: 0.45, side: DoubleSide, transparent: true, opacity: 0.26, depthWrite: false });
     shell.traverse(o => { if (o.isMesh) { o.material = mat; o.renderOrder = 5; } });
     shellMats = [mat];
-    // the ear twists about its own long axis, through its base (where the pot shaft sits)
+    // the ear twists about its own long axis, through its base, where the pot sits
     const meta = { pivot: new Vector3(23.73, 228.287, 3.427), axis: new Vector3(0.2351, 0.9624, 0.1364).normalize() };
     earAxis = meta.axis;
-    // stand the board up in the head: pot shaft (+X on the board) along the ear axis, parts facing the face
+    // P1 is the ear: its shaft (+X on the board) runs up the ear's axis. Seat the board there first,
+    // lift the pot off it into the head, then stand the board behind the screen.
     const p1 = viewer.byName.get('P1');
     const tip = new Vector3(p1.box.max.x, (p1.box.min.y + p1.box.max.y) / 2, (p1.box.min.z + p1.box.max.z) / 2);
     const xw = meta.axis.clone();
@@ -420,6 +422,27 @@ export async function initLabubu(root) {
     figure.add(board);
     board.quaternion.setFromRotationMatrix(R);
     board.position.copy(meta.pivot).addScaledVector(xw, 4).sub(tip.clone().applyMatrix4(R));
+    board.updateMatrixWorld(true);
+    viewer.components.splice(viewer.components.indexOf(p1), 1);
+    figure.attach(p1.node);
+    const LEGS = [-16.6, -11.6, -6.6];                     // P1's three legs on the board, 5 mm pitch: 3V3, wiper, GND
+    const pins = LEGS.map(z => board.localToWorld(new Vector3(40.8, -4.5, z)));
+    // board upright behind the LCD, parts facing it, the pot's pads at the top right
+    board.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(new Vector3(1, 0, 0), new Vector3(0, 0, 1), new Vector3(0, -1, 0)));
+    board.position.set(-2, 64, 26);
+    board.updateMatrixWorld(true);
+    const pads = LEGS.map(z => board.localToWorld(new Vector3(40.8, -1.8, z)));
+    // three wires, pot to pads, up behind the board and through the neck
+    const wires = pins.map((pin, i) => {
+      const o = (i - 1) * 2.4;
+      const curve = new CatmullRomCurve3([
+        pin, pin.clone().add(new Vector3(0, -12, -5)), new Vector3(27 + o, 112, -5),
+        pads[i].clone().add(new Vector3(0, 4, -8)), pads[i],
+      ], false, 'centripetal');
+      const color = ['#b5452b', '#2f5fa8', '#2a2622'][i];
+      figure.add(new Mesh(new TubeGeometry(curve, 72, 0.8, 8, false), new MeshStandardMaterial({ color, roughness: 0.45 })));
+      return curve;
+    });
     // the LCD module sits in the belly window
     lcdTex = new CanvasTexture(lcd); lcdTex.colorSpace = SRGBColorSpace; lcdTex.minFilter = LinearFilter; lcdTex.generateMipmaps = false;
     const bezel = new Mesh(new BoxGeometry(60, 44, 3), new MeshStandardMaterial({ color: '#141518', roughness: 0.45, metalness: 0.1 }));
@@ -429,21 +452,29 @@ export async function initLabubu(root) {
     figure.add(bezel, screen);
     // a soft contact shadow under the feet
     viewer.shadow.position.set(0, 0.2, 0); viewer.shadow.scale.set(150, 125, 1);
-    // bus arcs: a hairline plus a few packets travelling from source to destination
-    const up = new Vector3(0, 1, 0);
+    // bus arcs: a hairline plus a few packets travelling from source to destination,
+    // bowed up and out from the board (board space: +y is out of the parts side, -z is up)
+    const up = new Vector3(0, 0.55, -0.85).normalize();
     for (const [k, b] of Object.entries(BUSES)) {
       const A = viewer.byName.get(b.from), B = viewer.byName.get(b.to);
       if (!A || !B) continue;
       const a = A.center.clone(); a.y = A.box.max.y + 1.5;
       const c = B.center.clone(); c.y = B.box.max.y + 1.5;
       const mid = a.clone().add(c).multiplyScalar(0.5).addScaledVector(up, 6 + a.distanceTo(c) * 0.32);
-      const curve = new QuadraticBezierCurve3(a, mid, c);
-      const line = new Line(new BufferGeometry().setFromPoints(curve.getPoints(40)), new LineBasicMaterial({ color: b.color, transparent: true, opacity: 0, depthTest: false }));
+      let curve = new QuadraticBezierCurve3(a, mid, c), space = board;
+      if (k === 'adc') {
+        // pot to pad along the wiper wire, then pad to X1 across the board (carried into the figure's space)
+        a.set(40.8, 1.5, LEGS[1]);
+        const leg = new QuadraticBezierCurve3(...[a, a.clone().add(c).multiplyScalar(0.5).addScaledVector(up, 8), c].map(v => v.applyMatrix4(board.matrix)));
+        curve = new CurvePath(); curve.add(wires[1]); curve.add(leg);
+        mid.copy(wires[1].getPoint(0.45)); space = figure;
+      } else mid.copy(curve.getPoint(b.at ?? 0.5));   // label sits on the arc
+      const line = new Line(new BufferGeometry().setFromPoints(curve.getSpacedPoints(60)), new LineBasicMaterial({ color: b.color, transparent: true, opacity: 0, depthTest: false }));
       line.renderOrder = 8;
       const dots = [0, 1, 2].map(() => { const m = new Mesh(new SphereGeometry(1.05, 10, 8), new MeshBasicMaterial({ color: b.color, transparent: true, opacity: 0, depthTest: false })); m.renderOrder = 9; return m; });
-      board.add(line, ...dots);
+      space.add(line, ...dots);
       const label = document.createElement('span'); label.textContent = b.label; labelsEl.appendChild(label);
-      arcs[k] = { curve, line, dots, label, mid, on: 0 };
+      arcs[k] = { curve, line, dots, label, mid, space, on: 0 };
     }
     frame(true);
     stageEl.classList.add('is-loaded');
@@ -525,7 +556,7 @@ export async function initLabubu(root) {
         d.position.copy(a.curve.getPoint(((now / 900) + i / 3) % 1));
       });
       if (a.on > 0.05) {
-        const p = viewer.project(viewer.root.localToWorld(a.mid.clone()));
+        const p = viewer.project(a.space.localToWorld(a.mid.clone()));
         a.label.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
         a.label.style.opacity = a.on.toFixed(2);
         live.add(BUSES[k].from); live.add(BUSES[k].to);
@@ -620,7 +651,7 @@ export async function initLabubu(root) {
   btn('reset').addEventListener('click', () => { input.earTarget = 0; input.rollTarget = 0; botPlan = null; logEl.innerHTML = ''; game.restart(); if (viewer) frame(false); });
 
   /* start ----------------------------------------------------------------------- */
-  root.__labubu = { input, game, adc }; // read-only handle for tests and the curious
+  root.__labubu = { input, game, adc, get viewer() { return viewer; } }; // read-only handle for tests and the curious
   game.loop();
   onVisible(root, vis => {
     if (vis) { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } viewer && viewer.setVisible(true); }
