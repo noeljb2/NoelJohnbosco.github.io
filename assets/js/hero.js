@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Hero: a generative PCB. ICs with buses, 45° routed traces, vias and live
-   "signals" running along the copper. The cursor works like an EDA
-   crosshair, snapping to the grid and lighting nearby copper.
+   Hero: a generative PCB drawn like a fab print: hairline traces, buses
+   and vias on white. The cursor is an EDA crosshair that snaps to the
+   grid and turns the copper under it copper-coloured; now and then a
+   signal runs along a trace.
    ========================================================================== */
 import { reduceMotion, finePointer } from './util.js';
 
@@ -18,21 +19,14 @@ export function initHero(canvas) {
   const coordX = hero.querySelector('[data-coord="x"]');
   const coordY = hero.querySelector('[data-coord="y"]');
   const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  const paper = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#f6f3ec';
 
   let W = 0, H = 0, G = 22, traces = [], vias = [], ics = [], staticCv, brightCv, pulses = [], flashes = [], hash = new Map();
   let mouse = null, running = false, visible = true, raf = 0, last = 0, introT = 0, introDur = reduceMotion ? 0 : 1.6;
-  const glow = sprite(26, 'rgba(255,200,90,1)');
-  const glowB = sprite(26, 'rgba(120,170,255,1)');
   const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
   const R = 190; mask.width = mask.height = Math.ceil(R * 2 * dpr);
   const spot = (() => { const c = document.createElement('canvas'); c.width = c.height = mask.width; const g = c.getContext('2d'); const r = g.createRadialGradient(c.width / 2, c.height / 2, 0, c.width / 2, c.height / 2, c.width / 2); r.addColorStop(0, 'rgba(0,0,0,1)'); r.addColorStop(0.45, 'rgba(0,0,0,0.55)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, c.width, c.height); return c; })();
 
-  function sprite(size, color) {
-    const c = document.createElement('canvas'); c.width = c.height = size * 2;
-    const g = c.getContext('2d'); const r = g.createRadialGradient(size, size, 0, size, size, size);
-    r.addColorStop(0, color); r.addColorStop(0.25, color.replace(',1)', ',0.55)')); r.addColorStop(1, color.replace(',1)', ',0)'));
-    g.fillStyle = r; g.fillRect(0, 0, size * 2, size * 2); return c;
-  }
 
   /* ------------------------------------------------------------ layout */
   function generate() {
@@ -110,7 +104,7 @@ export function initHero(canvas) {
         if (end < 1.5) continue;
         const pts = trim(ln, end);
         for (let s = 0; s <= end; s += 0.5) { const [x, y] = at(pts, s); mark(Math.round(x), Math.round(y)); }
-        traces.push({ pts: pts.map(([x, y]) => [x * G, y * G]), w: 1.5, bus: true });
+        traces.push({ pts: pts.map(([x, y]) => [x * G, y * G]), w: 1.25, bus: true });
         const e = pts[pts.length - 1]; vias.push([e[0] * G, e[1] * G]);
       }
     }
@@ -147,7 +141,7 @@ export function initHero(canvas) {
       const simple = simplify(pts);
       vias.push([simple[0][0] * G, simple[0][1] * G]);
       vias.push([simple[simple.length - 1][0] * G, simple[simple.length - 1][1] * G]);
-      return { pts: simple.map(([a, b]) => [a * G, b * G]), w: 1.2 };
+      return { pts: simple.map(([a, b]) => [a * G, b * G]), w: 1 };
     }
 
     // precompute lengths + spatial hash for cursor lookups
@@ -228,9 +222,9 @@ export function initHero(canvas) {
   function drawBoard(g, mode, progress) {
     const bright = mode === 'bright';
     g.lineCap = 'round'; g.lineJoin = 'round';
-    g.strokeStyle = bright ? 'rgba(255,196,92,0.95)' : 'rgba(132,160,210,0.17)';
+    g.strokeStyle = bright ? 'rgba(196,122,63,0.95)' : 'rgba(52,40,24,0.14)';
     for (const t of traces) {
-      g.lineWidth = bright ? t.w + 0.4 : t.w;
+      g.lineWidth = bright ? t.w + 0.5 : t.w;
       const L = t.L ?? Infinity;
       const lim = progress >= 1 ? Infinity : L * progress;
       g.beginPath(); g.moveTo(t.pts[0][0], t.pts[0][1]);
@@ -241,24 +235,24 @@ export function initHero(canvas) {
     if (progress < 1) return;
     for (const [x, y] of vias) {
       g.beginPath(); g.arc(x, y, G * 0.16, 0, Math.PI * 2);
-      g.fillStyle = '#06080d'; g.fill();
-      g.lineWidth = bright ? 1.6 : 1.2; g.strokeStyle = bright ? 'rgba(255,196,92,0.95)' : 'rgba(150,175,220,0.26)'; g.stroke();
+      g.fillStyle = paper; g.fill();
+      g.lineWidth = bright ? 1.4 : 1; g.strokeStyle = bright ? 'rgba(196,122,63,0.95)' : 'rgba(29,29,31,0.2)'; g.stroke();
     }
     for (const ic of ics) {
       for (const { p, side } of ic.pins) {
         const [x, y] = [p[0] * G, p[1] * G];
         const horiz = side === 0 || side === 4;
-        g.fillStyle = bright ? 'rgba(255,196,92,0.9)' : 'rgba(227,155,84,0.32)';
+        g.fillStyle = bright ? 'rgba(196,122,63,0.9)' : 'rgba(160,82,31,0.2)';
         if (horiz) g.fillRect(x - (side === 0 ? G * 0.95 : -G * 0.05), y - G * 0.17, G * 0.9, G * 0.34);
         else g.fillRect(x - G * 0.17, y - (side === 2 ? G * 0.95 : -G * 0.05), G * 0.34, G * 0.9);
       }
       const x = ic.x * G - G * 0.2, y = ic.y * G - G * 0.2, w = (ic.w + 0.4) * G, h = (ic.h + 0.4) * G;
-      g.fillStyle = bright ? 'rgba(40,32,14,0.0)' : 'rgba(14,19,29,0.92)';
-      g.strokeStyle = bright ? 'rgba(255,196,92,0.9)' : 'rgba(160,185,230,0.24)';
+      g.fillStyle = bright ? 'rgba(255,255,255,0)' : paper;
+      g.strokeStyle = bright ? 'rgba(196,122,63,0.9)' : 'rgba(29,29,31,0.22)';
       g.lineWidth = 1.2; g.beginPath(); roundRect(g, x, y, w, h, 4); g.fill(); g.stroke();
       if (!bright) {
-        g.beginPath(); g.arc(x + G * 0.6, y + G * 0.6, G * 0.14, 0, Math.PI * 2); g.fillStyle = 'rgba(160,185,230,0.3)'; g.fill();
-        g.fillStyle = 'rgba(160,185,230,0.32)'; g.font = `500 ${Math.round(G * 0.5)}px "JetBrains Mono", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.beginPath(); g.arc(x + G * 0.6, y + G * 0.6, G * 0.14, 0, Math.PI * 2); g.fillStyle = 'rgba(29,29,31,0.25)'; g.fill();
+        g.fillStyle = 'rgba(29,29,31,0.38)'; g.font = `500 ${Math.round(G * 0.5)}px "JetBrains Mono", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
         g.fillText(ic.label, x + w / 2, y + h / 2);
       }
     }
@@ -269,8 +263,8 @@ export function initHero(canvas) {
   function spawn(ti, s0 = 0, opts = {}) {
     const t = traces[ti]; if (!t || t.L < 40) return;
     const forward = opts.dir ?? (Math.random() < 0.5);
-    const blue = Math.random() < 0.22;
-    pulses.push({ t, s: forward ? s0 : t.L - s0, dir: forward ? 1 : -1, v: rand(170, 330) * (opts.boost || 1), tail: rand(60, 130), blue });
+    const blue = Math.random() < 0.15;
+    pulses.push({ t, s: forward ? s0 : t.L - s0, dir: forward ? 1 : -1, v: rand(140, 260) * (opts.boost || 1), tail: rand(50, 110), blue });
   }
   function spawnBus() {
     // a "data word": parallel pulses on one bus
@@ -306,16 +300,15 @@ export function initHero(canvas) {
       mctx.drawImage(spot, 0, 0);
       mctx.globalCompositeOperation = 'source-in';
       mctx.drawImage(brightCv, -(mx - r), -(my - r));
-      ctx.globalAlpha = 0.75; ctx.drawImage(mask, mx - r, my - r); ctx.globalAlpha = 1;
+      ctx.globalAlpha = 0.9; ctx.drawImage(mask, mx - r, my - r); ctx.globalAlpha = 1;
     }
 
     // signals
     if (!reduceMotion) {
-      if (pulses.length < (W < 700 ? 7 : 14) && Math.random() < dt * 5) spawn(randi(0, traces.length - 1));
-      if (Math.random() < dt * 0.35) spawnBus();
+      if (pulses.length < (W < 700 ? 3 : 6) && Math.random() < dt * 1.6) spawn(randi(0, traces.length - 1));
+      if (Math.random() < dt * 0.12) spawnBus();
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     for (let i = pulses.length - 1; i >= 0; i--) {
       const p = pulses[i];
@@ -326,10 +319,10 @@ export function initHero(canvas) {
       if ((p.dir > 0 && tailS >= t.L) || (p.dir < 0 && tailS <= 0)) { pulses.splice(i, 1); continue; }
       if (!p.hit && ((p.dir > 0 && p.s >= t.L) || (p.dir < 0 && p.s <= 0))) { p.hit = true; flashes.push({ p: pointAt(t, head), a: 1, blue: p.blue }); }
       const [hx, hy] = pointAt(t, head), [tx, ty] = pointAt(t, tailS);
-      const col = p.blue ? '120,170,255' : '255,190,70';
+      const col = p.blue ? '47,98,179' : '196,122,63';
       const gr = ctx.createLinearGradient(tx, ty, hx, hy);
       gr.addColorStop(0, `rgba(${col},0)`); gr.addColorStop(1, `rgba(${col},0.95)`);
-      ctx.strokeStyle = gr; ctx.lineWidth = t.w + 0.9;
+      ctx.strokeStyle = gr; ctx.lineWidth = t.w + 0.6;
       ctx.beginPath(); ctx.moveTo(tx, ty);
       // walk the polyline between tail and head so the glow follows the bends
       const a = Math.min(tailS, head), b = Math.max(tailS, head);
@@ -338,25 +331,23 @@ export function initHero(canvas) {
       if (p.dir < 0) pts.reverse();
       for (const q of pts) ctx.lineTo(q[0], q[1]);
       ctx.lineTo(hx, hy); ctx.stroke();
-      if (!p.hit) ctx.drawImage(p.blue ? glowB : glow, hx - 13, hy - 13, 26, 26);
+      if (!p.hit) { ctx.fillStyle = `rgb(${col})`; ctx.beginPath(); ctx.arc(hx, hy, t.w + 0.9, 0, Math.PI * 2); ctx.fill(); }
     }
     for (let i = flashes.length - 1; i >= 0; i--) {
       const f = flashes[i]; f.a -= dt * 1.6;
       if (f.a <= 0) { flashes.splice(i, 1); continue; }
       ctx.globalAlpha = f.a;
-      ctx.strokeStyle = f.blue ? 'rgb(120,170,255)' : 'rgb(255,190,70)'; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.arc(f.p[0], f.p[1], G * 0.16 + (1 - f.a) * G * 0.7, 0, Math.PI * 2); ctx.stroke();
-      ctx.drawImage(f.blue ? glowB : glow, f.p[0] - 16, f.p[1] - 16, 32, 32);
+      ctx.strokeStyle = f.blue ? 'rgb(47,98,179)' : 'rgb(196,122,63)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(f.p[0], f.p[1], G * 0.16 + (1 - f.a) * G * 0.6, 0, Math.PI * 2); ctx.stroke();
       ctx.globalAlpha = 1;
     }
-    ctx.globalCompositeOperation = 'source-over';
 
     // EDA crosshair, snapped to the grid
     if (mouse && finePointer) {
       const sx = Math.round(mouse.x / G) * G, sy = Math.round(mouse.y / G) * G;
-      ctx.strokeStyle = 'rgba(255,184,28,0.10)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(29,29,31,0.07)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(0, sy + 0.5); ctx.lineTo(W, sy + 0.5); ctx.moveTo(sx + 0.5, 0); ctx.lineTo(sx + 0.5, H); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,184,28,0.9)'; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(29,29,31,0.75)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(sx - 7, sy + 0.5); ctx.lineTo(sx + 8, sy + 0.5); ctx.moveTo(sx + 0.5, sy - 7); ctx.lineTo(sx + 0.5, sy + 8); ctx.stroke();
     }
   }

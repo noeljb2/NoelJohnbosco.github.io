@@ -68,7 +68,7 @@ function makeGroundTexture() {
   const step = s / 64;
   for (let i = 0; i <= 64; i++) {
     const major = i % 8 === 0;
-    g.strokeStyle = major ? 'rgba(140,170,220,0.22)' : 'rgba(140,170,220,0.09)';
+    g.strokeStyle = major ? 'rgba(0,0,0,0.10)' : 'rgba(0,0,0,0.045)';
     g.lineWidth = major ? 2 : 1;
     g.beginPath(); g.moveTo(i * step, 0); g.lineTo(i * step, s); g.stroke();
     g.beginPath(); g.moveTo(0, i * step); g.lineTo(s, i * step); g.stroke();
@@ -84,7 +84,7 @@ function makeShadowTexture() {
   const s = 256, cv = document.createElement('canvas'); cv.width = cv.height = s;
   const g = cv.getContext('2d');
   const r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
-  r.addColorStop(0, 'rgba(0,0,0,0.6)'); r.addColorStop(0.55, 'rgba(0,0,0,0.28)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+  r.addColorStop(0, 'rgba(0,0,0,0.42)'); r.addColorStop(0.55, 'rgba(0,0,0,0.16)'); r.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = r; g.fillRect(0, 0, s, s);
   const t = new CanvasTexture(cv); t.colorSpace = SRGBColorSpace;
   return t;
@@ -107,7 +107,7 @@ export class BoardViewer extends EventTarget {
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.maxDpr || 2));
     r.outputColorSpace = SRGBColorSpace;
     r.toneMapping = ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.05;
+    r.toneMappingExposure = 1.0;
     r.localClippingEnabled = true;
     r.domElement.className = 'viewer-canvas';
     r.domElement.setAttribute('aria-label', opts.label || '3D board model');
@@ -118,10 +118,11 @@ export class BoardViewer extends EventTarget {
     const pm = new PMREMGenerator(r);
     this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     pm.dispose();
-    this.scene.add(new HemisphereLight(0xcfe2ff, 0x0b0f17, 0.4));
-    const key = new DirectionalLight(0xffffff, 1.6); key.position.set(120, 260, 160); this.scene.add(key);
-    const rim = new DirectionalLight(0xffc36b, 0.9); rim.position.set(-220, 90, -200); this.scene.add(rim);
-    const fill = new DirectionalLight(0x6aa0ff, 0.5); fill.position.set(-80, -160, 120); this.scene.add(fill);
+    // neutral studio light: the page is white, so no coloured rims
+    this.scene.add(new HemisphereLight(0xfffdf8, 0xd6cdbd, 0.55));
+    const key = new DirectionalLight(0xffffff, 1.45); key.position.set(120, 260, 160); this.scene.add(key);
+    const rim = new DirectionalLight(0xffffff, 0.55); rim.position.set(-220, 90, -200); this.scene.add(rim);
+    const fill = new DirectionalLight(0xf3f1ec, 0.35); fill.position.set(-80, -160, 120); this.scene.add(fill);
 
     this.camera = new PerspectiveCamera(32, 1, 1, 6000);
     this.camera.position.set(140, 140, 180);
@@ -132,6 +133,7 @@ export class BoardViewer extends EventTarget {
     c.screenSpacePanning = true;
     c.autoRotate = this.state.autoRotate; c.autoRotateSpeed = 0.9;
     c.addEventListener('change', () => this.invalidate());
+    if (opts.interactive === false) c.enabled = false;
     c.addEventListener('start', () => { this.stopCameraTween(); this.userInteracted = true; if (c.autoRotate && this.opts.stopRotateOnInteract !== false) this.setAutoRotate(false); });
 
     this.root = new Group(); this.scene.add(this.root);
@@ -143,13 +145,14 @@ export class BoardViewer extends EventTarget {
     ground.rotation.x = -Math.PI / 2; ground.renderOrder = -2; this.ground = ground; this.scene.add(ground);
     const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ map: makeShadowTexture(), transparent: true, depthWrite: false }));
     shadow.rotation.x = -Math.PI / 2; shadow.renderOrder = -1; this.shadow = shadow; this.scene.add(shadow);
+    if (opts.ground === false) ground.visible = false;
 
     this.raycaster = new Raycaster();
     this.pointer = new Vector2();
     this.measure = { points: [], group: new Group() };
     this.scene.add(this.measure.group);
 
-    this._bindPointer();
+    if (opts.interactive !== false) this._bindPointer();
     this._ro = new ResizeObserver(() => this.resize());
     this._ro.observe(container);
     this.resize();
@@ -377,6 +380,42 @@ export class BoardViewer extends EventTarget {
     }
     return box;
   }
+  /** World box of the assembly at a given explode amount (0..1). */
+  boxAt(ex = 0) {
+    const box = this.fullBox.clone();
+    if (!this.components.length || !ex) return box;
+    const up = Math.max(0, ...this.components.map(c => c.lift)), down = Math.min(0, ...this.components.map(c => c.lift));
+    box.max.y += up * ex; box.min.y += down * ex;
+    return box;
+  }
+  /** Place the camera directly on an orbit around a box (for scroll-driven scenes; no tween). */
+  orbit(azDeg, elDeg, { box = this.fullBox, pad = 1, shift = null } = {}) {
+    if (!box) return;
+    const ctr = box.getCenter(new Vector3());
+    if (shift) ctr.add(shift);
+    const radius = box.getSize(new Vector3()).length() / 2;
+    const fov = MathUtils.degToRad(this.camera.fov);
+    const fitH = radius / Math.sin(fov / 2);
+    const fitW = radius / Math.sin(Math.atan(Math.tan(fov / 2) * this.camera.aspect));
+    const dist = Math.max(fitH, fitW) * pad;
+    const a = MathUtils.degToRad(azDeg), e = MathUtils.degToRad(elDeg);
+    const dir = new Vector3(Math.cos(e) * Math.sin(a), Math.sin(e), Math.cos(e) * Math.cos(a));
+    this.camTween = null;
+    this.camera.position.copy(ctr).addScaledVector(dir, dist);
+    this.controls.target.copy(ctr);
+    this.camera.lookAt(ctr);
+    this.camera.updateMatrixWorld();
+    this.invalidate();
+  }
+  /** Screen position (CSS px, relative to the canvas) of the top of a part, by designator. */
+  anchorOf(des) {
+    const c = this.byName.get(String(des).toUpperCase());
+    if (!c) return null;
+    const box = new Box3().setFromObject(c.node);
+    const p = box.getCenter(new Vector3()); p.y = c.side > 0 ? box.max.y : box.min.y;
+    return this.project(p);
+  }
+
   /** Re-frame the current view (keeps the user's viewing angle). */
   refit(dur = 0.7) {
     if (!this.fullBox) return;
@@ -425,7 +464,7 @@ export class BoardViewer extends EventTarget {
     if (comp === this.hovered) return;
     if (this.hovered && this.hovered !== this.selected) this._setHighlight(this.hovered, false);
     this.hovered = comp;
-    if (comp && comp !== this.selected) this._setHighlight(comp, true, 0x3d7bff);
+    if (comp && comp !== this.selected) this._setHighlight(comp, true, 0x2f62b3);
     this.dispatchEvent(new CustomEvent('hover', { detail: comp }));
   }
   select(comp, focus = false) {
@@ -434,7 +473,7 @@ export class BoardViewer extends EventTarget {
     this.selected = comp || null;
     if (comp) {
       if (this.hovered === comp) this._setHighlight(comp, false);
-      this._setHighlight(comp, true, 0xffb81c);
+      this._setHighlight(comp, true, 0xc47a3f);
       this._updateSelHelper();
       if (focus) this.focusComponent(comp);
     }
@@ -444,7 +483,7 @@ export class BoardViewer extends EventTarget {
   _updateSelHelper() {
     if (!this.selected) return;
     const box = new Box3().setFromObject(this.selected.node).expandByScalar(0.6);
-    if (!this.selHelper) { this.selHelper = new Box3Helper(box, 0xffb81c); this.selHelper.material.transparent = true; this.selHelper.material.opacity = 0.9; this.selHelper.material.depthTest = false; this.selHelper.renderOrder = 10; this.scene.add(this.selHelper); }
+    if (!this.selHelper) { this.selHelper = new Box3Helper(box, 0xc47a3f); this.selHelper.material.transparent = true; this.selHelper.material.opacity = 0.9; this.selHelper.material.depthTest = false; this.selHelper.renderOrder = 10; this.scene.add(this.selHelper); }
     else this.selHelper.box.copy(box);
   }
   find(q) {
@@ -471,11 +510,11 @@ export class BoardViewer extends EventTarget {
     const m = this.measure;
     if (m.points.length >= 2) this.clearMeasure();
     m.points.push(p.clone());
-    const dot = new Mesh(new SphereGeometry(Math.max(this.span / 220, 0.35), 16, 12), new MeshBasicMaterial({ color: 0xffb81c, depthTest: false }));
+    const dot = new Mesh(new SphereGeometry(Math.max(this.span / 220, 0.35), 16, 12), new MeshBasicMaterial({ color: 0xc4601f, depthTest: false }));
     dot.position.copy(p); dot.renderOrder = 12; m.group.add(dot);
     if (m.points.length === 2) {
       const g = new BufferGeometry().setFromPoints(m.points);
-      const line = new Line(g, new LineDashedMaterial({ color: 0xffb81c, dashSize: 1.2, gapSize: 0.8, depthTest: false }));
+      const line = new Line(g, new LineDashedMaterial({ color: 0xc4601f, dashSize: 1.2, gapSize: 0.8, depthTest: false }));
       line.computeLineDistances(); line.renderOrder = 11; m.group.add(line);
       const d = m.points[0].distanceTo(m.points[1]);
       const delta = m.points[1].clone().sub(m.points[0]);
