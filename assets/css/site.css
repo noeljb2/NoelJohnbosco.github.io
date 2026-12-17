@@ -184,8 +184,12 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .chapter { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--bg); }
 .chapter-visual { position: absolute; left: 0; right: 0; top: calc(var(--nav-h) + 4vh); bottom: 4vh; }
 .chapter-visual canvas { pointer-events: none; }
-.chapter-poster { position: absolute; left: 50%; top: 50%; width: min(70vw, 900px); transform: translate(-50%, -50%); opacity: 0; transition: opacity .6s; }
-.chapter.no-gl .chapter-poster { opacity: 1; }
+/* the render holds the frame until the 3D model is ready, then hands over */
+.chapter-poster { position: absolute; left: 50%; top: 50%; width: min(56vw, 700px); height: auto; transform: translate(-50%, -50%); opacity: 1; transition: opacity .9s var(--ease); filter: drop-shadow(0 24px 30px rgba(60,40,10,.18)); pointer-events: none; }
+.chapter.is-gl-ready .chapter-poster { opacity: 0; }
+.chapter-load { position: absolute; left: 50%; bottom: 1vh; width: 120px; height: 2px; transform: translateX(-50%); border-radius: 2px; background: rgba(60,40,10,.1); overflow: hidden; transition: opacity .5s; }
+.chapter-load span { display: block; width: 0; height: 100%; background: var(--ink); transition: width .25s; }
+.chapter.is-gl-ready .chapter-load, .chapter.no-gl .chapter-load { opacity: 0; }
 .chapter-hero { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 var(--pad); pointer-events: none; z-index: 2; }
 .chapter-num { font: 500 13px var(--mono); color: var(--copper); letter-spacing: .04em; margin: 0 0 18px; }
 .chapter-title { margin: 0; font: 400 clamp(64px, 13vw, 200px)/0.9 var(--serif); letter-spacing: -0.03em; }
@@ -710,6 +714,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius
   .chapter-visual { top: calc(var(--nav-h) + 70px); bottom: 31vh; }
   .chapter-plate { width: 86vw; }
   .plate-case { width: 84vw; }
+  .chapter-poster { width: 84vw; }
   .chapter-cue { display: none; }
   .chapter-tag { top: calc(var(--nav-h) + 18px); }
   .chapter-tag .t-name { font-size: 26px; }

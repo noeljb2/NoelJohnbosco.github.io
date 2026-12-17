@@ -75,16 +75,28 @@ export function initChapter(el) {
     plate = $('.chapter-plate', visual); lid = $('.plate-case', visual);
     anchors = [...visual.querySelectorAll('.anchor')];
   } else {
-    // the model loads once the chapter is close
+    // a render stands in until the model arrives; load when the page goes idle, or sooner if the reader gets close
+    visual.insertAdjacentHTML('beforeend', '<div class="chapter-load" aria-hidden="true"><span></span></div>');
     onVisible(el, () => load(), { rootMargin: '120% 0px' });
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (!saveData) {
+      const idle = window.requestIdleCallback || (f => setTimeout(f, 1200));
+      const soon = () => idle(() => load(), { timeout: 4000 });
+      if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });
+    }
   }
 
+  let started = false;
   async function load() {
+    if (started) return;
+    started = true;
+    const bar = $('.chapter-load span', visual);
     try {
       const [{ BoardViewer }, { BOARDS }] = await Promise.all([import('./viewer.js'), import('./stage.js')]);
-      const v = new BoardViewer(visual, { interactive: false, ground: false, maxDpr: 1.75, label: `${BOARDS[key].title}, 3D model` });
-      await v.load(BOARDS[key]);
+      const v = new BoardViewer(visual, { interactive: false, ground: false, maxDpr: innerWidth <= 760 ? 1.5 : 1.75, label: `${BOARDS[key].title}, 3D model` });
+      await v.load(BOARDS[key], f => { if (bar) bar.style.width = Math.round(f * 100) + '%'; });
       viewer = v;
+      el.classList.add('is-gl-ready');
       fitBox = v.boxAt(1);
       lift = new (fitBox.min.constructor)(0, -(fitBox.max.y - fitBox.min.y) * 0.16, 0);
       onVisible(el, vis => v.setVisible(vis), { persistent: true, threshold: 0 });

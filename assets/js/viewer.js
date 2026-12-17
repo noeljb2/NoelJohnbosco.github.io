@@ -18,6 +18,16 @@ const ease = t => 1 - Math.pow(1 - t, 3);
 const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOutBack = t => { const c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
 
+// phones and low-memory devices get the half-size board artwork (4096 px textures can exhaust iOS WebGL memory)
+const SMALL = typeof matchMedia === 'function' && (matchMedia('(max-width: 900px), (pointer: coarse)').matches || (navigator.deviceMemory && navigator.deviceMemory <= 4));
+// textures are decoded once and shared by every viewer of the same board
+const texCache = new Map();
+const texLoader = new TextureLoader();
+function loadTexture(url) {
+  if (!texCache.has(url)) texCache.set(url, new Promise((res, rej) => texLoader.load(url, res, undefined, rej)).catch(err => { texCache.delete(url); throw err; }));
+  return texCache.get(url);
+}
+
 const loader = new GLTFLoader();
 loader.setMeshoptDecoder(MeshoptDecoder);
 const cache = new Map();
@@ -247,13 +257,12 @@ export class BoardViewer extends EventTarget {
   }
 
   async _addArtwork(art) {
-    const tl = new TextureLoader();
-    const load = u => new Promise((res, rej) => tl.load(u, res, undefined, rej));
+    const pick = k => (SMALL && art[k + 'Sm']) || art[k];
     const b = this.boardBox, w = b.max.x - b.min.x, h = b.max.z - b.min.z;
     const geo = new PlaneGeometry(w, h); geo.rotateX(-Math.PI / 2);
     const make = async (url, y, side) => {
-      const tex = await load(url);
-      tex.colorSpace = SRGBColorSpace; tex.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
+      const tex = await loadTexture(url);
+      tex.colorSpace = SRGBColorSpace; tex.anisotropy = Math.max(tex.anisotropy, Math.min(8, this.renderer.capabilities.getMaxAnisotropy()));
       const m = new Mesh(geo, new MeshStandardMaterial({ map: tex, transparent: true, depthWrite: false, roughness: 0.6, metalness: 0, envMapIntensity: 0.28, side, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
       m.position.set((b.min.x + b.max.x) / 2, y, (b.min.z + b.max.z) / 2);
       m.renderOrder = 2; m.userData.isBoard = true; m.userData.art = true;
@@ -261,8 +270,8 @@ export class BoardViewer extends EventTarget {
       return m;
     };
     const [top, bottom] = await Promise.all([
-      art.top ? make(art.top, b.max.y + 0.035, FrontSide) : null,
-      art.bottom ? make(art.bottom, b.min.y - 0.035, BackSide) : null,
+      art.top ? make(pick('top'), b.max.y + 0.035, FrontSide) : null,
+      art.bottom ? make(pick('bottom'), b.min.y - 0.035, BackSide) : null,
     ]);
     this.art = { top, bottom };
   }

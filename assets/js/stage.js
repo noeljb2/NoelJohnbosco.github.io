@@ -25,7 +25,7 @@ export const BOARDS = {
   },
   bopit: {
     key: 'bopit', title: 'Bop It · Labubu Edition', short: 'BOP IT', model: 'assets/models/bop_it.glb', mask: '#0b4425', step: 'models/bop_it.step', stepSize: '12 MB',
-    artwork: { top: 'assets/boards/bopit/top.webp', bottom: 'assets/boards/bopit/bottom.webp' },
+    artwork: { top: 'assets/boards/bopit/top.webp', bottom: 'assets/boards/bopit/bottom.webp', topSm: 'assets/boards/bopit/top-2k.webp', bottomSm: 'assets/boards/bopit/bottom-2k.webp' },
     extras: [{ label: 'Labubu enclosure', model: 'assets/models/labubu.glb', color: '#e8a90f' }],
     notes: {
       X1: { p: 'ESP32-S3-WROOM-1-N16R8', n: 'Dual-core Xtensa LX7 with Wi-Fi + BLE, 16 MB flash and 8 MB PSRAM. It runs the game loop.' },
