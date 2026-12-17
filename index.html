@@ -1,490 +1,639 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noel Johnbosco — Electrical Engineer</title>
-  <meta name="description" content="Portfolio of Noel Johnbosco, Electrical Engineering student at University of Pittsburgh. PCB design, embedded systems, aerospace electronics." />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Noel Johnbosco — Hardware Engineer · PCB Design Portfolio</title>
+  <meta name="description" content="Noel Johnbosco — Electrical Engineering at the University of Pittsburgh. Interactive portfolio of real PCB designs: explore the CM5 carrier, Bop It and test-stand boards in 3D, straight from the Altium CAD." />
+  <meta name="theme-color" content="#06080d" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="author" content="Noel Johnbosco" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Noel Johnbosco — Hardware Engineer" />
+  <meta property="og:description" content="Flight hardware, test-stand DAQs and embedded systems. Spin, explode and inspect the real boards in 3D." />
+  <meta property="og:image" content="https://noeljb2.github.io/NoelJohnbosco.github.io/assets/og.jpg" />
+  <meta property="og:url" content="https://noeljb2.github.io/NoelJohnbosco.github.io/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="modulepreload" href="assets/vendor/libs.min.js" />
+  <link rel="modulepreload" href="assets/js/main.js" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <script>document.documentElement.classList.replace('no-js','js');setTimeout(function(){if(!window.__nj)document.documentElement.classList.add('boot-fail')},6000);</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Noel Johnbosco","jobTitle":"Electrical Engineering Student — Hardware / PCB Design","alumniOf":"University of Pittsburgh","email":"mailto:nbj5@pitt.edu","sameAs":["https://linkedin.com/in/noel-johnbosco","https://github.com/noeljb2"]}
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- NAV -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <span class="nav-logo">NJ</span>
+  <!-- boot loader -->
+  <div class="loader" aria-hidden="true">
+    <svg class="loader-chip" viewBox="0 0 120 120">
+      <rect x="34" y="34" width="52" height="52" rx="6" />
+      <g class="loader-pins"></g>
+      <text x="60" y="66" text-anchor="middle">NJ</text>
+    </svg>
+    <div class="loader-log"><span class="loader-line">routing nets…</span><span class="loader-pct">0%</span></div>
+  </div>
+
+  <div class="cursor is-hidden" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span class="cursor-label"></span></div></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav" id="nav">
+    <a class="nav-logo" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="7" width="18" height="18" rx="3"/><path d="M11 3v4M16 3v4M21 3v4M11 25v4M16 25v4M21 25v4M3 11h4M3 16h4M3 21h4M25 11h4M25 16h4M25 21h4"/></svg>
+      <span>NJ</span>
+    </a>
+    <nav aria-label="Primary">
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact" class="btn-nav">Contact</a></li>
+        <li><a href="#about" data-nav>About</a></li>
+        <li><a href="#boards" data-nav>Boards</a></li>
+        <li><a href="#builds" data-nav>Builds</a></li>
+        <li><a href="#experience" data-nav>Experience</a></li>
+        <li><a href="#toolkit" data-nav>Toolkit</a></li>
+        <li><a href="#contact" data-nav>Contact</a></li>
       </ul>
-    </div>
-  </nav>
+    </nav>
+    <button class="nav-cmd" type="button" data-palette-open aria-label="Open command palette">
+      <span class="kbd">⌘K</span><span class="nav-cmd-label">Jump to…</span>
+    </button>
+    <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-content">
-      <p class="hero-tag">B.S. Electrical Engineering · University of Pittsburgh · Class of 2027</p>
-      <h1>Noel Johnbosco</h1>
-      <p class="hero-sub">
-        Hardware engineer focused on PCB design, embedded systems, and space-grade electronics.
-        Currently interning at <span class="accent">NASA Goddard Space Flight Center</span>.
-      </p>
-      <div class="hero-links">
-        <a href="https://linkedin.com/in/noel-johnbosco" target="_blank" class="btn">LinkedIn</a>
-        <a href="https://github.com/noeljb2" target="_blank" class="btn btn-outline">GitHub</a>
-        <a href="mailto:nbj5@pitt.edu" class="btn btn-outline">Email</a>
+  <main id="main">
+    <!-- ================================================================ HERO -->
+    <section class="hero" id="top" aria-label="Introduction">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow hero-eyebrow"><span class="dot-live"></span>Electrical Engineering · University of Pittsburgh · Dec 2027</p>
+        <h1 class="hero-title" aria-label="Noel Johnbosco">
+          <span class="hero-line" aria-hidden="true">Noel</span>
+          <span class="hero-line hero-line--outline" aria-hidden="true">Johnbosco</span>
+        </h1>
+        <p class="hero-role" aria-live="off">I design <span class="hero-role-swap" data-roles="flight hardware|test-stand DAQs|4-layer PCBs|embedded firmware|avionics for rockets">flight hardware</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-sub">From schematic to static fire — I build the electronics that fly, fire and get flown. Currently an <strong>EE Pathways Intern at NASA Goddard</strong> (Flight Hardware Branch) and <strong>Principal Avionics Engineer</strong> for Pitt SOAR.</p>
+        <div class="hero-cta">
+          <a class="btn btn--gold magnetic" href="#boards"><span>Explore the boards</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <a class="btn btn--ghost magnetic" href="#contact"><span>Get in touch</span></a>
+        </div>
+      </div>
+      <div class="hero-status" aria-hidden="true">
+        <span class="st-item"><b>X</b><i data-coord="x">0.00</i>mm</span>
+        <span class="st-item"><b>Y</b><i data-coord="y">0.00</i>mm</span>
+        <span class="st-item st-hide-sm">Grid 0.635 mm</span>
+        <span class="st-item st-hide-sm">Layer <em>Top</em></span>
+        <span class="st-item st-ok"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg>DRC · 0 violations</span>
+        <span class="st-item st-scroll">Scroll</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Altium Designer</span><i>◆</i><span>STM32</span><i>◆</i><span>RP2350</span><i>◆</i><span>ESP32-S3</span><i>◆</i><span>LTspice</span><i>◆</i><span>PCIe</span><i>◆</i><span>MIPI-DSI</span><i>◆</i><span>RS-422</span><i>◆</i><span>CAN</span><i>◆</i><span>LoRa SX1262</span><i>◆</i><span>24-bit ADC</span><i>◆</i><span>Rad-hard</span><i>◆</i><span>PolarFire SoC</span><i>◆</i><span>Bare-metal C</span><i>◆</i><span>Python HIL</span><i>◆</i>
       </div>
     </div>
-    <div class="hero-badges">
-      <span class="badge">Altium Designer</span>
-      <span class="badge">STM32</span>
-      <span class="badge">LTspice</span>
-      <span class="badge">Python</span>
-      <span class="badge">C/C++</span>
-      <span class="badge">PolarFire SoC</span>
-      <span class="badge">PCIe</span>
-      <span class="badge">CAN / RS-422</span>
-      <span class="badge">LoRa</span>
-    </div>
-  </section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <h2 class="section-title">About</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            I'm a junior Electrical Engineering student at the University of Pittsburgh (GPA 3.6, Dean's List, IEEE Member)
-            with deep hands-on experience in PCB design, embedded firmware, and test automation — from aerospace
-            flight hardware down to rocketry avionics.
-          </p>
-          <p>
-            My work spans the full hardware lifecycle: schematic capture and multilayer layout in Altium Designer,
-            bring-up with oscilloscopes and logic analyzers, bare-metal firmware on ARM Cortex-M and FPGA platforms,
-            and Python test automation that cuts validation time by 75% or more.
-          </p>
-          <p>
-            I hold an ITAR certification through the NSF SHREC Center, and have designed hardware that has
-            flown at competition altitude at IREC 2026 and is targeted for orbit on the ISS.
-          </p>
-          <div class="about-stats">
-            <div class="stat">
-              <span class="stat-num">5+</span>
-              <span class="stat-label">PCBs designed &amp; brought up</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">3.6</span>
-              <span class="stat-label">GPA · Dean's List</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">30+</span>
-              <span class="stat-label">Member avionics team led</span>
-            </div>
-          </div>
-        </div>
-        <div class="about-edu">
-          <div class="edu-card">
-            <div class="edu-icon">🎓</div>
-            <div>
-              <h3>University of Pittsburgh</h3>
-              <p>B.S. Electrical Engineering</p>
-              <p class="muted">Concentration: Autonomous Systems</p>
-              <p class="muted">Expected December 2027 &nbsp;·&nbsp; GPA 3.6</p>
-              <p class="muted">Dean's List &nbsp;·&nbsp; IEEE Member &nbsp;·&nbsp; ITAR Certified</p>
-              <p class="coursework">Digital Circuits &amp; Systems · Embedded Processors &amp; Interfacing · Microelectronic Circuits · Computer Networks</p>
+    <!-- =============================================================== ABOUT -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-num">01</span>
+          <h2 class="section-title" id="about-title" data-split>Hands on the iron, <em>head in the datasheet.</em></h2>
+        </header>
+        <div class="about-grid">
+          <figure class="about-photo reveal" data-cursor="View">
+            <img src="assets/img/bench-1600.webp" srcset="assets/img/bench-800.webp 800w, assets/img/bench-1600.webp 1600w, assets/img/bench-2400.webp 2400w" sizes="(max-width: 900px) 100vw, 55vw" alt="Noel hand-soldering a board at a lab bench" width="1600" height="900" loading="lazy" decoding="async" data-lightbox="about" data-caption="At the bench — hand-assembly and bring-up" />
+            <figcaption><span class="tag">BENCH</span> Hand assembly &amp; bring-up</figcaption>
+          </figure>
+          <div class="about-copy">
+            <p class="lead reveal">I'm an Electrical Engineering student at the University of Pittsburgh with a concentration in <strong>autonomous systems</strong> and a minor in <strong>computer engineering</strong>, graduating December 2027.</p>
+            <p class="reveal">Originally from Downingtown, PA. Most of my time goes into the full hardware lifecycle: schematic capture and multilayer layout in Altium, bring-up with a scope and logic analyzer, bare-metal firmware, and Python test automation. That work spans rocketry avionics at <strong>SOAR</strong>, flight hardware at <strong>NASA Goddard</strong>, GNSS/Ethernet hardware at <strong>Hellbender Robotics</strong>, and rad-hard firmware at the <strong>NSF SHREC Center</strong>.</p>
+            <p class="reveal">Off the bench: lifting and rec basketball.</p>
+            <dl class="stats">
+              <div class="stat reveal"><dt><span class="count" data-to="5">0</span>+</dt><dd>PCBs designed &amp; brought up</dd></div>
+              <div class="stat reveal"><dt><span class="count" data-to="30">0</span>+</dt><dd>member avionics team led</dd></div>
+              <div class="stat reveal"><dt><span class="count" data-to="3.6" data-dec="1">0</span></dt><dd>GPA · Dean's List</dd></div>
+              <div class="stat reveal"><dt>ITAR</dt><dd>certified · U.S. citizen</dd></div>
+            </dl>
+            <div class="edu reveal">
+              <div class="edu-mark" aria-hidden="true">PITT</div>
+              <div>
+                <h3>University of Pittsburgh</h3>
+                <p>B.S. Electrical Engineering · Minor in Computer Engineering</p>
+                <p class="muted">Autonomous Systems concentration · IEEE member · Expected Dec 2027</p>
+                <p class="muted small">Digital Circuits &amp; Systems · Embedded Processors &amp; Interfacing · Microelectronic Circuits · Computer Networks</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="container">
-      <h2 class="section-title">Experience</h2>
-      <div class="timeline">
-
-        <div class="timeline-item">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <h3>NASA Goddard Space Flight Center — Greenbelt, MD</h3>
-                <p class="tl-role">Electrical Engineering Pathways Intern — Flight Hardware Branch</p>
-              </div>
-              <span class="tl-date">Aug 2026 – Present</span>
-            </div>
-            <ul>
-              <li>Developing a rad-hard power board with RS-422 for LID-1, a lunar infrastructure demo with Northrop Grumman.</li>
-              <li>Simulating power topologies in LTspice to verify regulation and component stress/derating margins.</li>
-              <li>Designing the valve ground test board that validates the VMS instrument valve system for the DAVINCI Venus probe.</li>
-            </ul>
-            <div class="tl-tags">
-              <span>LTspice</span><span>RS-422</span><span>Rad-Hard</span><span>Flight Hardware</span><span>Altium</span>
-            </div>
+    <!-- ============================================================== BOARDS -->
+    <section class="section boards" id="boards" aria-labelledby="boards-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-num">02</span>
+          <h2 class="section-title" id="boards-title" data-split>Featured hardware. <em>Take it apart.</em></h2>
+          <p class="section-lede reveal">These aren't renders. The 3D models are my real Altium STEP exports, converted for the browser with every part still tagged by its reference designator. Orbit them, explode the assembly, X-ray the board, measure features and click any part to identify it.</p>
+          <div class="board-jump reveal" role="list">
+            <a role="listitem" href="#tse"><b>B/01</b> TSE V4</a>
+            <a role="listitem" href="#cm5"><b>B/02</b> CM5 Carrier</a>
+            <a role="listitem" href="#bopit"><b>B/03</b> Bop It</a>
           </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <h3>Hellbender Robotics — Pittsburgh, PA</h3>
-                <p class="tl-role">Electrical Engineering Intern</p>
-              </div>
-              <span class="tl-date">May 2026 – Aug 2026</span>
-            </div>
-            <ul>
-              <li>Designed a Trimble BD992 GNSS/INS carrier for a customer's autonomy stack: buck/boost rails, CAN, 100BASE-T.</li>
-              <li>Designed the schematic for a 10GBASE-T1 single-pair Ethernet PHY carrying the camera system's data link.</li>
-              <li>Solved a 10BASE-T1S termination problem with a crimp-in RJ45 flex PCB, cutting cost from $20 (COTS) to under $3.</li>
-              <li>Prototyped ribbon-cable and COTS alternatives first; the flex design fit smaller and moved into production.</li>
-            </ul>
-            <div class="tl-tags">
-              <span>GNSS/INS</span><span>CAN</span><span>10GBASE-T1</span><span>Flex PCB</span><span>Buck/Boost</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <h3>PITT SOAR — University of Pittsburgh</h3>
-                <p class="tl-role">Principal Avionics Engineer (2026–) · Avionics Lead (2025–26) · Hardware Engineer (2024–25)</p>
-              </div>
-              <span class="tl-date">Aug 2024 – Present</span>
-            </div>
-            <ul>
-              <li>Lead a 30+ member avionics team, owning part selection, layout review, and bring-up of 5 boards.</li>
-              <li>Designed an STM32 flight computer PCB with SPI IMU, I2C barometer, and SDIO logging; flown at IREC 2026.</li>
-              <li>Built a Python HIL validation rig injecting simulated IMU/GPS/baro data; caught an early-apogee-detection edge case.</li>
-              <li>Leading weekly meetings, design reviews, and onboarding; mentoring members on Altium Designer and STM32 firmware.</li>
-              <li>Competed at IREC (International Rocket Engineering Competition) in New Mexico — 150+ international teams.</li>
-            </ul>
-            <div class="tl-tags">
-              <span>STM32</span><span>Altium</span><span>HIL Testing</span><span>IREC 2026</span><span>ESP32</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <h3>NSF SHREC Center — University of Pittsburgh</h3>
-                <p class="tl-role">Undergraduate Researcher — ITAR Certified</p>
-              </div>
-              <span class="tl-date">Jan 2026 – Present</span>
-            </div>
-            <ul>
-              <li>Developing bare-metal power-supervisor firmware for a rad-hard PolarFire SoC FPGA system targeting the ISS.</li>
-              <li>Implemented I2C bit-banging, CAN, UART, and ADC drivers; debugged bring-up with scope and logic analyzer.</li>
-              <li>Working with Atmega64M1 rad-hard MCU (SNAP Debugger) developing analog drivers (ADC, DAC, Comparator).</li>
-            </ul>
-            <div class="tl-tags">
-              <span>PolarFire SoC</span><span>FPGA</span><span>Bare-Metal C</span><span>ITAR</span><span>ISS</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <h3>NSF FUSE AI Hardware Project — University of Pittsburgh</h3>
-                <p class="tl-role">Undergraduate Researcher — NanoFab / RRAM</p>
-              </div>
-              <span class="tl-date">May 2025 – Aug 2025</span>
-            </div>
-            <ul>
-              <li>Simulated RRAM-based matrix multiplication in neural network models, achieving &lt;5% quantization error.</li>
-              <li>Automated characterization of 50+ RRAM devices in Python, cutting test time from 2 hours to 20 minutes.</li>
-              <li>Gained exposure to NanoFab environment, photolithography, and device I-V characterization.</li>
-            </ul>
-            <div class="tl-tags">
-              <span>RRAM</span><span>Python</span><span>AI Hardware</span><span>NanoFab</span><span>Test Automation</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <h3>Acutronic USA — Pittsburgh, PA</h3>
-                <p class="tl-role">Software Engineering Intern</p>
-              </div>
-              <span class="tl-date">Jan 2025 – Apr 2025</span>
-            </div>
-            <ul>
-              <li>Built automated gyroscope calibration test tooling (Python GUI, SQL Server backend), cutting test runtime 75%.</li>
-              <li>Developed software tools in VBA, Python, C#, and SQL for autonomous test data management.</li>
-            </ul>
-            <div class="tl-tags">
-              <span>Python</span><span>SQL</span><span>Test Automation</span><span>VBA</span><span>C#</span>
-            </div>
-          </div>
-        </div>
-
+        </header>
       </div>
-    </div>
-  </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="container">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects-grid">
+      <!-- ---------------------------------------------------- TSE V4 -->
+      <article class="board" id="tse" aria-labelledby="tse-title">
+        <div class="container">
+          <header class="board-head">
+            <div class="board-id"><span>B/01</span><span class="pill">SOAR · '26–'27</span><span class="pill pill--dim">4-layer</span></div>
+            <h3 class="board-title" id="tse-title">TSE V4 <span>Test Stand Electronics</span></h3>
+            <p class="board-sub reveal">The data-acquisition and ignition board for SOAR's static-fire campaigns: a low-noise 24-bit measurement chain, wireless ignition and telemetry over LoRa, and local logging, built so nobody has to stand near a live motor.</p>
+          </header>
 
-        <div class="project-card">
-          <div class="project-icon">🖥️</div>
-          <h3>Raspberry Pi CM5 Carrier Board</h3>
-          <p>
-            SoM carrier board for a field monitor application. Routed impedance-controlled MDI Ethernet, MIPI DSI,
-            and PCIe Gen 2 M.2 NVMe on a 4-layer SIG/GND/GND/SIG stackup.
-            Implemented a TPS2117 dual-source power mux (2S Li-ion + USB-C) feeding dual TPS56339 buck converters.
-          </p>
-          <div class="project-tags">
-            <span>PCIe Gen 2</span><span>MIPI DSI</span><span>Impedance Control</span><span>Power Mux</span><span>4-Layer</span>
+          <div class="board-grid">
+            <div class="hotspot-stage reveal" data-hotspots="tse" data-cursor="Explore">
+              <div class="hs-views" role="tablist" aria-label="TSE V4 views">
+                <button role="tab" aria-selected="true" data-hs-view="pcb">PCB render</button>
+                <button role="tab" aria-selected="false" data-hs-view="enclosure">Enclosure</button>
+              </div>
+              <div class="hs-frame" data-hs-panel="pcb">
+                <img src="assets/img/tse-render.webp" alt="Top-down 3D render of the TSE V4 test-stand board" width="954" height="770" loading="lazy" decoding="async" />
+                <!-- hotspots injected from data -->
+              </div>
+              <div class="hs-frame" data-hs-panel="enclosure" hidden>
+                <img src="assets/img/tse-enclosure.webp" alt="TSE V4 board inside its extruded aluminium enclosure" width="937" height="517" loading="lazy" decoding="async" />
+              </div>
+              <p class="hs-hint">Hover or tap the markers. Labels come from the board's own silkscreen.</p>
+            </div>
+
+            <aside class="board-info">
+              <table class="spec reveal" aria-label="TSE V4 specifications">
+                <tbody>
+                  <tr><th>MCU</th><td>RP2350B · QSPI flash · USB-C</td></tr>
+                  <tr><th>ADC</th><td>AD7190 24-bit Σ-Δ · REF5050 5 V reference (ratiometric) · up to 4.8 kSPS</td></tr>
+                  <tr><th>Sensors</th><td>Load cell · pressure transducer · PT1000 RTD (MAX31865)</td></tr>
+                  <tr><th>Power</th><td>TPS62142 buck → LT3045 8 V → 3V3 / 5 V analog LDOs</td></tr>
+                  <tr><th>RF</th><td>SX1262 LoRa · wireless ignition &amp; telemetry</td></tr>
+                  <tr><th>Output</th><td>MOSFET pyro channel w/ continuity sense · buzzer · status LEDs</td></tr>
+                  <tr><th>Logging</th><td>microSD over SDIO</td></tr>
+                  <tr><th>Protect</th><td>Reverse-polarity P-FET · flyback diode on pyro</td></tr>
+                </tbody>
+              </table>
+            </aside>
           </div>
-          <button class="project-3d-btn" onclick="open3DViewer('models/cm5_carrier.step', 'CM5 Carrier Board')">
-            ⬡ View 3D Model
-          </button>
-        </div>
 
-        <div class="project-card">
-          <div class="project-icon">📡</div>
-          <h3>Static Fire Test Stand DAQ (TSE V4)</h3>
-          <p>
-            RP2350B DAQ board with SX1262 LoRa telemetry, SDIO logging, and a MOSFET pyro channel.
-            Built a low-noise analog chain: REF5050 voltage reference, cascaded LT3045 LDOs, and a 24-bit AD7190 ADC
-            running up to 4.8 kSPS. Instrumented load cell, pressure transducer, and PT1000 RTD (MAX31865) channels
-            for solid motor static fire testing. Engineered wireless activation and DAQ firmware.
-          </p>
-          <div class="project-tags">
-            <span>RP2350B</span><span>LoRa</span><span>24-bit ADC</span><span>Low-Noise Analog</span><span>Altium</span>
+          <div class="board-row">
+            <div class="panel diagram-panel reveal">
+              <div class="panel-head"><span class="tag">BLOCK DIAGRAM</span><span class="muted">Signal &amp; power flow, hover or tap a block</span></div>
+              <div class="diagram" data-diagram="tse"></div>
+            </div>
           </div>
-        </div>
 
-        <div class="project-card">
-          <div class="project-icon">🚀</div>
-          <h3>Airbrake Control System</h3>
-          <p>
-            4-layer STM32F411 PCB for servo-driven airbrakes on a high-power rocket. Features IMU, barometer, SD logging,
-            3.3V buck regulator, PWM output for servo motor, USB-C for serial/power, and 2S Li-ion battery input.
-            Wrote bare-metal firmware and modeled the control loop in MATLAB Simulink before hardware integration.
-          </p>
-          <div class="project-tags">
-            <span>STM32F411</span><span>Bare-Metal C</span><span>Simulink</span><span>Control Systems</span><span>4-Layer</span>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <div class="project-icon">🛰️</div>
-          <h3>Liquid Engine Ground Station</h3>
-          <p>
-            4-layer PCB for RS422 link + RF telemetry. RS422 transceiver (full duplex) with 3.3V buck, LoRa Core SX1262
-            RF module, USB-C for serial/power, and impedance-matched antenna trace. Experimented with hierarchical
-            schematic design. Deployed and tested during liquid engine static fire.
-          </p>
-          <div class="project-tags">
-            <span>RS-422</span><span>LoRa SX1262</span><span>RF Design</span><span>Hierarchical SCH</span>
-          </div>
-          <button class="project-3d-btn" onclick="open3DViewer('models/ground_station.step', 'Liquid Engine Ground Station')">
-            ⬡ View 3D Model
-          </button>
-        </div>
-
-        <div class="project-card">
-          <div class="project-icon">🎮</div>
-          <h3>Junior Design — Bop It PCB</h3>
-          <p>
-            4-layer PCB centered on ESP32-S3-WROOM-1 for an interactive Bop It game. Integrated 9DOF IMU,
-            microphone, speaker with audio player, rotary potentiometer, PWM LEDs, SPI LCD screen,
-            3.3V buck, 5V LDO, and 2S Li-ion power. Designed schematic in collaboration with teammates.
-          </p>
-          <div class="project-tags">
-            <span>ESP32-S3</span><span>9DOF IMU</span><span>Audio</span><span>SPI LCD</span><span>4-Layer</span>
-          </div>
-          <button class="project-3d-btn" onclick="open3DViewer('models/bop_it.step', 'Bop It PCB')">
-            ⬡ View 3D Model
-          </button>
-        </div>
-
-        <div class="project-card">
-          <div class="project-icon">🚪</div>
-          <h3>RFID Door Opener PCB</h3>
-          <p>
-            First PCB — 2-layer design in EasyEDA. Teensy 4.1 MCU, stepper motor driver, RFID sensor,
-            and LDO regulator. Hand-soldered 0603 and 0805 components. Wrote firmware to read and write RFID tags,
-            cross-referencing an SD card file to control door lock access.
-          </p>
-          <div class="project-tags">
-            <span>Teensy 4.1</span><span>EasyEDA</span><span>RFID</span><span>Stepper Motor</span><span>2-Layer</span>
+          <div class="board-row board-row--split">
+            <div class="panel scope-panel reveal">
+              <div class="panel-head"><span class="tag">DAQ CAPTURE</span><span class="muted">Sub-scale fire 1 · Nozzle #28 · I-272</span></div>
+              <div class="scope" data-scope="assets/data/thrust.json" role="img" aria-label="Thrust curve: peak 328.9 newtons, average 272 newtons, burn time 1.71 seconds, impulse 466.4 newton-seconds"></div>
+              <dl class="scope-stats">
+                <div><dt>Peak</dt><dd><span class="count" data-to="328.9" data-dec="1">0</span> N</dd></div>
+                <div><dt>Average</dt><dd><span class="count" data-to="272.0" data-dec="1">0</span> N</dd></div>
+                <div><dt>Burn</dt><dd><span class="count" data-to="1.71" data-dec="2">0</span> s</dd></div>
+                <div><dt>Impulse</dt><dd><span class="count" data-to="466.4" data-dec="1">0</span> N·s</dd></div>
+              </dl>
+              <p class="fineprint">Trace digitized from the DAQ plot of a solid-motor static fire, logged by the SOAR test-stand DAQ firmware I wrote (wireless activation and data acquisition). Stats are the logged values.</p>
+            </div>
+            <div class="gallery gallery--mosaic reveal" data-gallery="tse">
+              <button class="g-item g-tall" data-lightbox="tse" data-caption="Static fire, solid motor characterization"><img src="assets/img/fire-orange.webp" alt="Solid rocket motor static fire on the test stand, orange flame" loading="lazy" width="356" height="638" /></button>
+              <button class="g-item" data-lightbox="tse" data-caption="Static fire at dusk"><img src="assets/img/fire-blue.webp" alt="Static fire with a blue-violet exhaust plume" loading="lazy" width="394" height="344" /></button>
+              <button class="g-item" data-lightbox="tse" data-caption="Test crew with the stand after a fire"><img src="assets/img/fire-team.webp" alt="Three team members standing behind the test stand in the snow" loading="lazy" width="478" height="638" /></button>
+              <button class="g-item g-wide" data-lightbox="tse" data-caption="Test stand rigged in the snow"><img src="assets/img/fire-stand.webp" alt="Test stand on a snowy hillside with guy lines" loading="lazy" width="642" height="361" /></button>
+              <button class="g-item" data-lightbox="tse" data-caption="Original DAQ export: Sub-Scale Fire 1"><img src="assets/img/thrust-plot.webp" alt="Force versus time plot of sub-scale fire 1" loading="lazy" width="945" height="685" /></button>
+            </div>
           </div>
         </div>
+      </article>
 
-        <div class="project-card">
-          <div class="project-icon">⚡</div>
-          <h3>555 Wireless Motor Speed Controller</h3>
-          <p>
-            2-layer PCB designed in Altium Designer, simulated in LTspice and prototyped on breadboard first.
-            Uses a 555 timer in astable and monostable configuration with CD4017 decade counter to step motor
-            speed levels via diode OR logic. IR sensor receives 38 kHz TV remote signals for wireless control.
-          </p>
-          <div class="project-tags">
-            <span>555 Timer</span><span>LTspice</span><span>IR Sensor</span><span>Altium</span><span>PWM</span>
+      <!-- ---------------------------------------------------- CM5 -->
+      <article class="board" id="cm5" aria-labelledby="cm5-title">
+        <div class="container">
+          <header class="board-head">
+            <div class="board-id"><span>B/02</span><span class="pill">Field monitor</span><span class="pill pill--dim">4-layer · SIG/GND/GND/SIG</span></div>
+            <h3 class="board-title" id="cm5-title">CM5 Carrier <span>Raspberry Pi Compute Module 5</span></h3>
+            <p class="board-sub reveal">A system-on-module carrier for a field-monitor application. Impedance-controlled Ethernet (MDI), MIPI-DSI and PCIe Gen 2 to M.2 NVMe, fed by a dual-source power mux so it runs from a 2S Li-ion pack or USB-C.</p>
+          </header>
+          <div class="stage reveal" data-stage="cm5">
+            <img class="stage-poster" src="assets/img/cm5-render.webp" alt="3D render of the CM5 carrier board" width="738" height="510" loading="lazy" decoding="async" />
+          </div>
+          <div class="board-row board-row--split">
+            <div class="panel diagram-panel reveal">
+              <div class="panel-head"><span class="tag">BLOCK DIAGRAM</span><span class="muted">Hover or tap a block</span></div>
+              <div class="diagram" data-diagram="cm5"></div>
+            </div>
+            <aside class="board-info">
+              <table class="spec reveal" aria-label="CM5 carrier specifications">
+                <tbody>
+                  <tr><th>SoM</th><td>Raspberry Pi CM5 carrier</td></tr>
+                  <tr><th>High-speed</th><td>PCIe Gen 2 → M.2 NVMe · Ethernet (MDI) · MIPI-DSI · USB 2.0</td></tr>
+                  <tr><th>Power</th><td>TPS2117 power mux (2S Li-ion + USB-C) → dual TPS56339 bucks, 3V3 + 5 V</td></tr>
+                  <tr><th>Stack-up</th><td>4-layer SIG / GND / GND / SIG · controlled impedance</td></tr>
+                </tbody>
+              </table>
+            </aside>
+          </div>
+          <div class="media-tabs reveal" data-tabs>
+            <div class="tabs" role="tablist" aria-label="CM5 media">
+              <button role="tab" aria-selected="true" data-tab="layout">Layout</button>
+              <button role="tab" aria-selected="false" data-tab="render">3D render</button>
+              <button role="tab" aria-selected="false" data-tab="sch">Schematics</button>
+            </div>
+            <div class="tab-panel" data-panel="layout">
+              <button class="g-item g-hero" data-lightbox="cm5" data-caption="CM5 carrier layout in Altium: top + bottom copper"><img src="assets/img/cm5-layout.webp" alt="Altium layout of the CM5 carrier with routed copper" loading="lazy" width="738" height="525" /></button>
+            </div>
+            <div class="tab-panel" data-panel="render" hidden>
+              <button class="g-item g-hero" data-lightbox="cm5" data-caption="CM5 carrier 3D render with the Compute Module seated"><img src="assets/img/cm5-render.webp" alt="3D render of the CM5 carrier with the compute module" loading="lazy" width="738" height="510" /></button>
+            </div>
+            <div class="tab-panel" data-panel="sch" hidden>
+              <div class="sch-grid">
+                <button class="g-item" data-lightbox="cm5-sch" data-caption="CM5 module connectors"><img src="assets/img/cm5-sch-cm5.webp" alt="Schematic: CM5 connectors" loading="lazy" /></button>
+                <button class="g-item" data-lightbox="cm5-sch" data-caption="Power mux: TPS2117"><img src="assets/img/cm5-sch-mux.webp" alt="Schematic: power mux" loading="lazy" /></button>
+                <button class="g-item" data-lightbox="cm5-sch" data-caption="Buck regulator"><img src="assets/img/cm5-sch-buck.webp" alt="Schematic: buck regulator" loading="lazy" /></button>
+                <button class="g-item" data-lightbox="cm5-sch" data-caption="USB-C / MCU power + data"><img src="assets/img/cm5-sch-usb.webp" alt="Schematic: USB-C" loading="lazy" /></button>
+                <button class="g-item" data-lightbox="cm5-sch" data-caption="Ethernet MDI to RJ45"><img src="assets/img/cm5-sch-eth.webp" alt="Schematic: Ethernet" loading="lazy" /></button>
+                <button class="g-item" data-lightbox="cm5-sch" data-caption="MIPI-DSI display connector"><img src="assets/img/cm5-sch-dsi.webp" alt="Schematic: MIPI DSI" loading="lazy" /></button>
+                <button class="g-item" data-lightbox="cm5-sch" data-caption="PCIe / M.2 and peripherals"><img src="assets/img/cm5-sch-pcie.webp" alt="Schematic: PCIe and peripherals" loading="lazy" /></button>
+              </div>
+            </div>
           </div>
         </div>
+      </article>
 
-        <div class="project-card">
-          <div class="project-icon">🛸</div>
-          <h3>Rocket Payload Recovery Firmware</h3>
-          <p>
-            Recovery firmware for a 2U rocket payload. Barometer and IMU for liftoff and apogee detection,
-            light sensor for nose cone separation detection, PYRO outputs for black powder charges,
-            telemetry link transmitting GPS packets from payload, and camera activation sequencing.
-          </p>
-          <div class="project-tags">
-            <span>STM32</span><span>Bare-Metal C</span><span>IMU</span><span>GPS Telemetry</span><span>Pyro</span>
+      <!-- ---------------------------------------------------- BOP IT -->
+      <article class="board" id="bopit" aria-labelledby="bopit-title">
+        <div class="container">
+          <header class="board-head">
+            <div class="board-id"><span>B/03</span><span class="pill">ECE 1895 Junior Design</span><span class="pill pill--dim">4-layer · Spring 2026</span></div>
+            <h3 class="board-title" id="bopit-title">Bop It <span>Labubu Edition</span></h3>
+            <p class="board-sub reveal">An ESP32-S3 reaction game built into a 3D-printed Labubu. Twist the knob, shake the figure or yell into it when the voice prompt calls it. Rounds speed up and high scores survive power cycles. This board carries the real copper and silkscreen, mapped from my Altium print onto the 3D model to within 0.03&nbsp;mm.</p>
+          </header>
+          <div class="stage reveal" data-stage="bopit">
+            <img class="stage-poster" src="assets/img/bopit-render.webp" alt="3D render of the Bop It PCB" width="575" height="352" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="board-row board-row--split">
+            <div class="panel diagram-panel reveal">
+              <div class="panel-head"><span class="tag">BLOCK DIAGRAM</span><span class="muted">Hover or tap a block</span></div>
+              <div class="diagram" data-diagram="bopit"></div>
+            </div>
+            <aside class="board-info">
+              <table class="spec reveal" aria-label="Bop It specifications">
+                <tbody>
+                  <tr><th>MCU</th><td>ESP32-S3-WROOM-1 (N16R8)</td></tr>
+                  <tr><th>Sensors</th><td>BNO055 9-DOF IMU (I²C) · PDM MEMS mic (I²S)</td></tr>
+                  <tr><th>Input</th><td>Rotary potentiometer (ADC)</td></tr>
+                  <tr><th>Audio</th><td>DFPlayer Mini (UART) + speaker</td></tr>
+                  <tr><th>Visual</th><td>ILI9341 2.4″ SPI TFT on an 18-pin FPC · NeoPixel header</td></tr>
+                  <tr><th>Power</th><td>2S Li-ion → slide switch → TPS56339 3V3 buck · NCP718 5 V LDO</td></tr>
+                  <tr><th>USB</th><td>USB-C to the ESP32-S3 native USB: flashing &amp; serial</td></tr>
+                </tbody>
+              </table>
+              <a class="link-arrow reveal" href="https://github.com/noeljb2/Junior_Design_PCB" target="_blank" rel="noopener">Design archive on GitHub</a>
+            </aside>
+          </div>
+
+          <div class="panel artwork-panel reveal">
+            <div class="panel-head"><span class="tag">LAYER VIEWER</span><span class="muted">Vector artwork from the Altium PCB print · drag to pan · Ctrl/⌘ + scroll or pinch to zoom</span></div>
+            <div class="artwork" data-artwork="assets/boards/bopit/artwork.svg"></div>
+          </div>
+
+          <div class="media-tabs reveal" data-tabs>
+            <div class="tabs" role="tablist" aria-label="Bop It media">
+              <button role="tab" aria-selected="true" data-tab="sch">Schematic sheets</button>
+              <button role="tab" aria-selected="false" data-tab="build">The build</button>
+              <button role="tab" aria-selected="false" data-tab="layout">Altium layout</button>
+            </div>
+            <div class="tab-panel" data-panel="sch">
+              <div class="sch-grid sch-grid--4">
+                <button class="g-item g-sheet" data-lightbox="bopit-sch" data-full="assets/boards/bopit/sch/mcu.webp" data-caption="Sheet 1: ESP32-S3 MCU + top level"><img src="assets/boards/bopit/sch/mcu-sm.webp" alt="Schematic sheet 1: MCU" loading="lazy" width="1100" height="850" /><span>01 · MCU</span></button>
+                <button class="g-item g-sheet" data-lightbox="bopit-sch" data-full="assets/boards/bopit/sch/imu-mic.webp" data-caption="Sheet 2: IMU + microphone"><img src="assets/boards/bopit/sch/imu-mic-sm.webp" alt="Schematic sheet 2: IMU and mic" loading="lazy" width="1100" height="850" /><span>02 · IMU + MIC</span></button>
+                <button class="g-item g-sheet" data-lightbox="bopit-sch" data-full="assets/boards/bopit/sch/lcd-audio.webp" data-caption="Sheet 3: LCD breakout + speaker module"><img src="assets/boards/bopit/sch/lcd-audio-sm.webp" alt="Schematic sheet 3: LCD and audio" loading="lazy" width="1100" height="850" /><span>03 · LCD + AUDIO</span></button>
+                <button class="g-item g-sheet" data-lightbox="bopit-sch" data-full="assets/boards/bopit/sch/usb-power.webp" data-caption="Sheet 4: USB-C, 5 V LDO and 3V3 buck"><img src="assets/boards/bopit/sch/usb-power-sm.webp" alt="Schematic sheet 4: USB and power" loading="lazy" width="1100" height="850" /><span>04 · USB + POWER</span></button>
+              </div>
+            </div>
+            <div class="tab-panel" data-panel="build" hidden>
+              <div class="gallery gallery--row">
+                <button class="g-item" data-lightbox="bopit" data-full="assets/img/bopit-labubu-1200.webp" data-caption="The finished Labubu Bop It: the board, LCD and speaker live inside"><img src="assets/img/bopit-labubu-600.webp" alt="Yellow 3D-printed Labubu figure with an LCD window" loading="lazy" width="600" height="800" /></button>
+                <button class="g-item" data-lightbox="bopit" data-caption="Concept sketch: twist ear, tilt body, scream into the mic"><img src="assets/img/bopit-sketch.webp" alt="Pencil concept sketch of the Labubu Bop It with labelled inputs" loading="lazy" width="343" height="372" /></button>
+                <button class="g-item" data-lightbox="bopit" data-caption="First print at the bench"><img src="assets/img/bopit-bench.webp" alt="Yellow printed figure at the lab bench" loading="lazy" width="304" height="406" /></button>
+              </div>
+            </div>
+            <div class="tab-panel" data-panel="layout" hidden>
+              <div class="gallery gallery--row">
+                <button class="g-item" data-lightbox="bopit-l" data-caption="Top side in Altium"><img src="assets/img/bopit-top.webp" alt="Altium top layer view" loading="lazy" width="598" height="374" /></button>
+                <button class="g-item" data-lightbox="bopit-l" data-caption="Bottom side: ground pour and Labubu silkscreen"><img src="assets/img/bopit-bottom.webp" alt="Altium bottom layer view" loading="lazy" width="615" height="356" /></button>
+                <button class="g-item" data-lightbox="bopit-l" data-caption="Altium 3D view"><img src="assets/img/bopit-render.webp" alt="Altium 3D render" loading="lazy" width="575" height="352" /></button>
+              </div>
+            </div>
           </div>
         </div>
+      </article>
+    </section>
 
+    <!-- ============================================================== BUILDS -->
+    <section class="section builds" id="builds" aria-labelledby="builds-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-num">03</span>
+          <h2 class="section-title" id="builds-title" data-split>More builds. <em>Boards, firmware, field tests.</em></h2>
+        </header>
+        <div class="cards">
+          <article class="card reveal" data-tilt>
+            <button class="card-media" data-lightbox="ab" data-full="assets/img/ab-action-1600.webp" data-caption="Airbrakes controller wired to the airbrake mechanism"><img src="assets/img/ab-action-800.webp" alt="Round airbrakes controller PCB next to a blue 3D-printed airbrake mechanism" loading="lazy" width="800" height="600" /></button>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">SOAR</span><span>4-layer · STM32F411</span></div>
+              <h3>Airbrakes Controller</h3>
+              <p>A flight computer for the active drag system that fits a 3-inch airframe. It handles sensor fusion, flight-state estimation and servo actuation to deploy airbrakes during coast for apogee targeting.</p>
+              <ul class="chips"><li>BMP581 baro</li><li>LSM6DSOX IMU</li><li>SDIO logging</li><li>Servo PWM</li><li>WS2812B</li><li>3V3 buck</li><li>USB-C</li><li>2S Li-ion</li></ul>
+              <div class="card-thumbs">
+                <button data-lightbox="ab" data-caption="Top-down render"><img src="assets/img/ab-topdown.webp" alt="Top-down render of the round airbrakes PCB" loading="lazy" /></button>
+                <button data-lightbox="ab" data-caption="Assembled board"><img src="assets/img/ab-photo.webp" alt="Assembled airbrakes PCB" loading="lazy" /></button>
+                <button data-lightbox="ab" data-caption="Top copper"><img src="assets/img/ab-top.webp" alt="Top copper layer" loading="lazy" /></button>
+                <button data-lightbox="ab" data-caption="Bottom copper"><img src="assets/img/ab-bottom.webp" alt="Bottom copper layer" loading="lazy" /></button>
+                <button data-lightbox="ab" data-caption="MCU schematic"><img src="assets/img/ab-sch.webp" alt="MCU schematic sheet" loading="lazy" /></button>
+              </div>
+              <div class="card-links"><a class="link-arrow" href="https://github.com/noeljb2/AirbrakesControllerPCB" target="_blank" rel="noopener">GitHub</a><span class="muted small">Fab sponsored by PCBWay</span></div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-tilt>
+            <button class="card-media" data-lightbox="gs" data-caption="Ground station deployed at a liquid-engine static fire"><img src="assets/img/gs-field.webp" alt="Liquid engine test stand in a field with the ground station" loading="lazy" width="511" height="383" /></button>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">SOAR</span><span>4-layer · STM32H7</span></div>
+              <h3>Liquid Engine Ground Station</h3>
+              <p>An RS-422 link plus RF telemetry for the liquid-engine program: a full-duplex RS-422 transceiver, an SX1262 LoRa module with an impedance-matched antenna trace, and USB-C for serial and power. This was my first hierarchical schematic.</p>
+              <ul class="chips"><li>RS-422</li><li>LoRa SX1262</li><li>3V3 buck</li><li>Impedance-matched RF</li><li>Hierarchical SCH</li></ul>
+              <div class="card-thumbs">
+                <button data-lightbox="gs" data-caption="4-layer layout"><img src="assets/img/gs-layout.webp" alt="Ground station PCB layout" loading="lazy" /></button>
+                <button data-lightbox="gs" data-caption="Board in its enclosure"><img src="assets/img/gs-enclosure.webp" alt="Ground station in enclosure render" loading="lazy" /></button>
+                <button data-lightbox="gs" data-caption="Operator GUI: fill, hold, fire"><img src="assets/img/gs-gui.webp" alt="Ground station control GUI" loading="lazy" /></button>
+                <button data-lightbox="gs" data-caption="Hierarchical top sheet"><img src="assets/img/gs-block.webp" alt="Hierarchical schematic blocks" loading="lazy" /></button>
+                <button data-lightbox="gs" data-caption="Hot fire"><img src="assets/img/gs-fire.webp" alt="Liquid engine hot fire" loading="lazy" /></button>
+              </div>
+              <div class="card-links"><button class="link-arrow" type="button" data-open-viewer="gs">Open in 3D</button></div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-tilt>
+            <button class="card-media" data-lightbox="pl" data-caption="Recovery concept of operations"><img src="assets/img/payload-conops.webp" alt="Rocket flight profile from liftoff through drogue, payload deployment and main" loading="lazy" width="1176" height="927" /></button>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">FIRMWARE</span><span>2U payload</span></div>
+              <h3>Payload Recovery Firmware</h3>
+              <p>Recovery firmware for a 2U rocket payload. Baro and IMU fusion for liftoff and apogee detection, a light sensor to detect nose-cone separation, pyro outputs for the black-powder charges that select the payload, camera activation, and a telemetry link sending GPS packets.</p>
+              <ul class="chips"><li>Apogee detection</li><li>Pyro sequencing</li><li>Light-sense separation</li><li>GPS telemetry</li></ul>
+            </div>
+          </article>
+
+          <article class="card reveal" data-tilt>
+            <button class="card-media" data-lightbox="rfid" data-caption="RFID door opener installed on a lab door"><img src="assets/img/rfid-door.webp" alt="RFID door opener with stepper motor mounted on a door handle" loading="lazy" width="426" height="568" /></button>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">FIRST PCB</span><span>2-layer · EasyEDA</span></div>
+              <h3>RFID Door Opener</h3>
+              <p>My first PCB. A Teensy 4.1 reads and writes RFID tags, checks them against a file on the SD card, and drives a stepper motor that turns the handle. I hand-soldered every 0603 and 0805 part.</p>
+              <ul class="chips"><li>Teensy 4.1</li><li>Stepper driver</li><li>RFID</li><li>LDO</li></ul>
+              <div class="card-thumbs">
+                <button data-lightbox="rfid" data-caption="Assembled board"><img src="assets/img/rfid-board.webp" alt="Assembled RFID board" loading="lazy" /></button>
+                <button data-lightbox="rfid" data-caption="Bench test with the stepper"><img src="assets/img/rfid-bench.webp" alt="RFID board bench test" loading="lazy" /></button>
+                <button data-lightbox="rfid" data-caption="2-layer layout"><img src="assets/img/rfid-layout.webp" alt="RFID PCB layout" loading="lazy" /></button>
+                <button data-lightbox="rfid" data-caption="Schematic"><img src="assets/img/rfid-sch.webp" alt="RFID schematic" loading="lazy" /></button>
+              </div>
+              <div class="card-links"><a class="link-arrow" href="https://github.com/noeljb2/SOAR_Door_Opener" target="_blank" rel="noopener">GitHub</a></div>
+            </div>
+          </article>
+
+          <article class="card reveal" data-tilt>
+            <button class="card-media" data-lightbox="m555" data-caption="555 timer waveforms on the Rigol"><img src="assets/img/m555-scope.webp" alt="Oscilloscope showing 555 timer waveforms" loading="lazy" width="681" height="510" /></button>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">ANALOG</span><span>2-layer · Altium</span></div>
+              <h3>555 Wireless Motor Speed Controller</h3>
+              <p>A 555 in astable and monostable configurations, with a CD4017 decade counter stepping motor speed through a diode-OR. An IR receiver picks up a 38&nbsp;kHz TV-remote signal. I simulated it in LTspice and prototyped it on a breadboard before layout.</p>
+              <ul class="chips"><li>555 timer</li><li>CD4017</li><li>IR 38 kHz</li><li>LTspice</li></ul>
+              <div class="card-thumbs">
+                <button data-lightbox="m555" data-caption="Assembled board"><img src="assets/img/m555-board.webp" alt="Assembled 555 board" loading="lazy" /></button>
+                <button data-lightbox="m555" data-caption="TV-remote control"><img src="assets/img/m555-remote.webp" alt="TV remote controlling the board" loading="lazy" /></button>
+                <button data-lightbox="m555" data-caption="Layout"><img src="assets/img/m555-layout.webp" alt="555 PCB layout" loading="lazy" /></button>
+                <button data-lightbox="m555" data-caption="Schematic"><img src="assets/img/m555-sch.webp" alt="555 schematic" loading="lazy" /></button>
+                <button data-lightbox="m555" data-caption="LTspice: monostable + sequential counter"><img src="assets/img/m555-sim.webp" alt="LTspice simulation schematic" loading="lazy" /></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--repos reveal">
+            <div class="card-body">
+              <div class="card-meta"><span class="tag">OPEN SOURCE</span><span>github.com/noeljb2</span></div>
+              <h3>Firmware &amp; design files</h3>
+              <ul class="repos">
+                <li><a href="https://github.com/noeljb2/Labubu-software-codebase" target="_blank" rel="noopener"><b>Labubu-software-codebase</b><span>Bop It firmware</span></a></li>
+                <li><a href="https://github.com/noeljb2/SOAR_TSEv3.1_Firmware" target="_blank" rel="noopener"><b>SOAR_TSEv3.1_Firmware</b><span>Test-stand electronics</span></a></li>
+                <li><a href="https://github.com/noeljb2/Ground_Station_Software_2425" target="_blank" rel="noopener"><b>Ground_Station_Software_2425</b><span>Ground station</span></a></li>
+                <li><a href="https://github.com/noeljb2/Payload_Software_24_25" target="_blank" rel="noopener"><b>Payload_Software_24_25</b><span>Payload</span></a></li>
+                <li><a href="https://github.com/pitt-soar-org/picoFC-firmware" target="_blank" rel="noopener"><b>picoFC-firmware</b><span>pitt-soar-org</span></a></li>
+                <li><a href="https://github.com/pitt-soar-org/W25q128_flash_library" target="_blank" rel="noopener"><b>W25q128_flash_library</b><span>pitt-soar-org</span></a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="container">
-      <h2 class="section-title">Technical Skills</h2>
-      <div class="skills-grid">
-
-        <div class="skill-group">
-          <h3>Board Design</h3>
-          <ul>
-            <li>Altium Designer</li>
-            <li>Schematic capture</li>
-            <li>Multilayer &amp; rigid-flex layout</li>
-            <li>Controlled impedance &amp; stackup</li>
-            <li>DFM / DFA review</li>
-          </ul>
-        </div>
-
-        <div class="skill-group">
-          <h3>Power &amp; Simulation</h3>
-          <ul>
-            <li>Buck / boost regulators</li>
-            <li>Low-noise LDO &amp; references</li>
-            <li>LTspice simulation</li>
-            <li>MATLAB / Simulink</li>
-            <li>Derating analysis</li>
-          </ul>
-        </div>
-
-        <div class="skill-group">
-          <h3>Validation &amp; Test</h3>
-          <ul>
-            <li>Python test automation</li>
-            <li>Hardware-in-the-loop (HIL)</li>
-            <li>Oscilloscope &amp; logic analyzer</li>
-            <li>VNA &amp; electronic load</li>
-            <li>Rework &amp; bring-up</li>
-          </ul>
-        </div>
-
-        <div class="skill-group">
-          <h3>Platforms</h3>
-          <ul>
-            <li>ARM Cortex-M (STM32)</li>
-            <li>RP2350 / RP2040</li>
-            <li>PolarFire SoC FPGA</li>
-            <li>ESP32-S3</li>
-            <li>Teensy 4.1</li>
-          </ul>
-        </div>
-
-        <div class="skill-group">
-          <h3>Interfaces</h3>
-          <ul>
-            <li>PCIe, Ethernet (10GBASE-T1)</li>
-            <li>CAN, RS-422, RS-232</li>
-            <li>SPI / I2C / UART</li>
-            <li>MIPI DSI, SDIO</li>
-            <li>LoRa (SX1262)</li>
-          </ul>
-        </div>
-
-        <div class="skill-group">
-          <h3>Languages</h3>
-          <ul>
-            <li>C / C++</li>
-            <li>Python</li>
-            <li>VHDL</li>
-            <li>ARM Assembly</li>
-            <li>MATLAB &amp; SQL</li>
-          </ul>
-        </div>
-
+    <!-- ========================================================== EXPERIENCE -->
+    <section class="section experience" id="experience" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-num">04</span>
+          <h2 class="section-title" id="exp-title" data-split>Experience. <em>Routed in order.</em></h2>
+        </header>
+        <ol class="timeline">
+          <li class="tl-item">
+            <div class="tl-via" aria-hidden="true"></div>
+            <div class="tl-card reveal">
+              <div class="tl-top"><span class="tl-date">Aug 2026 — Present</span><span class="tag tag--gold">Now</span></div>
+              <h3>NASA Goddard Space Flight Center</h3>
+              <p class="tl-role">Electrical Engineering Pathways Intern · Flight Hardware Branch · Greenbelt, MD</p>
+              <ul>
+                <li>Developing a radiation-hardened power board with an RS-422 interface for <b>LID-1</b>, a lunar infrastructure demo with Northrop Grumman.</li>
+                <li>Designing the valve ground test board that exercises and validates the <b>VMS</b> (Venus Mass Spectrometer) valve system for the <b>DAVINCI</b> Venus probe.</li>
+                <li>Simulating power topologies in LTspice to verify regulation and component stress and derating margins.</li>
+              </ul>
+              <ul class="chips"><li>Rad-hard</li><li>RS-422</li><li>LTspice</li><li>Flight hardware</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-via" aria-hidden="true"></div>
+            <div class="tl-card reveal">
+              <div class="tl-top"><span class="tl-date">May 2026 — Aug 2026</span></div>
+              <h3>Hellbender Robotics</h3>
+              <p class="tl-role">Electrical Engineering Intern · Pittsburgh, PA</p>
+              <ul>
+                <li>4-layer <b>Trimble BD992</b> carrier: dual-antenna GNSS/INS, CAN, 100BASE-T Ethernet, and buck + boost rails for the receiver. It's the localization node of a customer's autonomous-vehicle stack.</li>
+                <li>Fixed a <b>10BASE-T1S termination</b> problem with a flex PCB that crimps into a standard RJ45, cutting cost from $20 (COTS) to under $3. Prototyped ribbon-cable and COTS approaches first. It's fabricated and shipping in the customer's camera system.</li>
+                <li>Designed the schematic for a <b>10GBASE-T1</b> single-pair Ethernet PHY, plus a 12 V / 12 Ah lead-acid charger with CC/CV regulation.</li>
+              </ul>
+              <ul class="chips"><li>GNSS/INS</li><li>CAN</li><li>Flex PCB</li><li>10GBASE-T1</li><li>Buck / boost</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-via" aria-hidden="true"></div>
+            <div class="tl-card reveal">
+              <div class="tl-top"><span class="tl-date">Aug 2024 — Present</span></div>
+              <h3>SOAR @ Pitt: Society of Astronautics and Rocketry</h3>
+              <p class="tl-role">Principal Avionics Engineer (2026–) · Avionics Systems Lead (Jul 2025–26) · Hardware Engineer (2024–25)</p>
+              <ul>
+                <li>Lead a 30+ member avionics team. I own part selection and layout review and brought up 5 boards.</li>
+                <li>Designed an STM32 flight computer (SPI IMU, I²C barometer, SDIO logging) that flew at <b>IREC 2026</b>.</li>
+                <li>Built a Python hardware-in-the-loop rig that injects simulated IMU, GPS and baro data. It caught an early-apogee-detection edge case.</li>
+                <li>Run weekly meetings, design reviews and onboarding. I mentor members on Altium, schematic review and STM32 firmware, write software requirements and review code.</li>
+                <li>Competed at the International Rocket Engineering Competition (IREC), against 150+ international teams, in Texas in June 2025.</li>
+              </ul>
+              <div class="tl-media">
+                <button data-lightbox="soar" data-caption="IREC: the SOAR team with the rocket on the pad"><img src="assets/img/irec-team.webp" alt="SOAR team in Pitt shirts with the rocket on the pad" loading="lazy" /></button>
+                <button data-lightbox="soar" data-caption="Tracking antennas at IREC"><img src="assets/img/irec-rocket.webp" alt="Noel holding Yagi tracking antennas next to the rocket" loading="lazy" /></button>
+                <button data-lightbox="soar" data-caption="SOAR crew in the field"><img src="assets/img/soar-crew.webp" alt="SOAR crew with a launch rail" loading="lazy" /></button>
+              </div>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-via" aria-hidden="true"></div>
+            <div class="tl-card reveal">
+              <div class="tl-top"><span class="tl-date">Jan 2026 — Present</span><span class="tag">ITAR</span></div>
+              <h3>NSF SHREC Center: Mission-Critical Computing</h3>
+              <p class="tl-role">Undergraduate Researcher · University of Pittsburgh</p>
+              <ul>
+                <li>Developing bare-metal power-supervisor firmware for a rad-hard <b>PolarFire SoC</b> FPGA system bound for the ISS.</li>
+                <li>Wrote I²C bit-banging, CAN, UART and ADC drivers and debugged bring-up with a scope and logic analyzer.</li>
+                <li>Firmware for <b>Vantage</b> on the rad-hard ATmega64M1 (SNAP debugger): ADC, DAC and comparator drivers, plus firmware architecture for the carrier cards.</li>
+              </ul>
+              <ul class="chips"><li>PolarFire SoC</li><li>Bare-metal C</li><li>ATmega64M1</li><li>ISS</li></ul>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-via" aria-hidden="true"></div>
+            <div class="tl-card reveal">
+              <div class="tl-top"><span class="tl-date">May 2025 — Aug 2025</span></div>
+              <h3>NSF FUSE: AI Hardware / NanoFab</h3>
+              <p class="tl-role">Undergraduate Researcher, under a PhD student</p>
+              <ul>
+                <li>Simulated RRAM-based matrix multiplication for neural-network models with &lt;5% quantization error.</li>
+                <li>Automated characterization of 50+ RRAM devices in Python, cutting test time from 2 hours to 20 minutes.</li>
+                <li>Worked in the NanoFab: photolithography and device I-V characterization, with Python scripts for visual analysis.</li>
+              </ul>
+              <div class="tl-media">
+                <button data-lightbox="fab" data-caption="Characterization station in the NanoFab"><img src="assets/img/nanofab-scope.webp" alt="Microscope and characterization workstation under yellow cleanroom light" loading="lazy" /></button>
+                <button data-lightbox="fab" data-caption="Wafer and dies"><img src="assets/img/nanofab-wafer.webp" alt="Wafer and diced samples" loading="lazy" /></button>
+                <button data-lightbox="fab" data-caption="Probe fixture"><img src="assets/img/nanofab-probe.webp" alt="Machined probe fixture" loading="lazy" /></button>
+              </div>
+            </div>
+          </li>
+          <li class="tl-item">
+            <div class="tl-via" aria-hidden="true"></div>
+            <div class="tl-card reveal">
+              <div class="tl-top"><span class="tl-date">Jan 2025 — Apr 2025</span></div>
+              <h3>Acutronic USA</h3>
+              <p class="tl-role">Software Engineering Intern · Pittsburgh, PA</p>
+              <ul>
+                <li>Built automated gyroscope-calibration test tooling (Python GUI, SQL Server backend) that cut test runtime by 75%.</li>
+                <li>Wrote VBA, Python, C# and SQL tools for autonomous test-data management.</li>
+              </ul>
+              <ul class="chips"><li>Python</li><li>SQL</li><li>C#</li><li>VBA</li></ul>
+            </div>
+          </li>
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container contact-inner">
-      <h2 class="section-title">Get In Touch</h2>
-      <p class="contact-sub">
-        I'm open to full-time roles and internship opportunities in hardware engineering,
-        embedded systems, and aerospace electronics.
-      </p>
-      <div class="contact-links">
-        <a href="mailto:nbj5@pitt.edu" class="btn">nbj5@pitt.edu</a>
-        <a href="https://linkedin.com/in/noel-johnbosco" target="_blank" class="btn btn-outline">LinkedIn</a>
-        <a href="https://github.com/noeljb2" target="_blank" class="btn btn-outline">GitHub</a>
+    <!-- ============================================================= TOOLKIT -->
+    <section class="section toolkit" id="toolkit" aria-labelledby="tk-title">
+      <div class="container">
+        <header class="section-head">
+          <span class="section-num">05</span>
+          <h2 class="section-title" id="tk-title" data-split>Bill of materials. <em>What I build with.</em></h2>
+        </header>
+        <div class="bom-wrap reveal">
+          <div class="bom-bar"><span class="tag">NJ_SKILLS.BomDoc</span><span class="muted">Rev C · 12 line items</span><input class="bom-filter" type="search" placeholder="Filter…" aria-label="Filter skills" /></div>
+          <table class="bom">
+            <thead><tr><th>Ref</th><th>Value</th><th>Description</th><th>Class</th></tr></thead>
+            <tbody>
+              <tr><td>U1</td><td>Altium Designer</td><td>Schematic capture, multilayer &amp; rigid-flex layout, controlled impedance &amp; stack-up, DFM/DFA review</td><td>Board design</td></tr>
+              <tr><td>U2</td><td>LTspice</td><td>Power-topology simulation, regulation, stress &amp; derating analysis</td><td>Simulation</td></tr>
+              <tr><td>U3</td><td>MATLAB / Simulink</td><td>Control-loop modelling before hardware integration</td><td>Simulation</td></tr>
+              <tr><td>U4</td><td>C / C++</td><td>Bare-metal firmware: drivers, state machines, bring-up</td><td>Firmware</td></tr>
+              <tr><td>U5</td><td>Python</td><td>Test automation, HIL rigs, data processing &amp; GUIs</td><td>Software</td></tr>
+              <tr><td>U6</td><td>VHDL · ARM asm · SQL</td><td>Digital design, low-level debugging, databases</td><td>Software</td></tr>
+              <tr><td>X1</td><td>MCUs / SoCs</td><td>STM32 (Cortex-M) · RP2350 / RP2040 · ESP32-S3 · Teensy 4.1 · ATmega64M1 · PolarFire SoC</td><td>Platforms</td></tr>
+              <tr><td>J1</td><td>High-speed I/O</td><td>PCIe · Ethernet (100BASE-T, 10BASE-T1S, 10GBASE-T1) · MIPI-DSI · USB · SDIO</td><td>Interfaces</td></tr>
+              <tr><td>J2</td><td>Field buses</td><td>CAN · RS-422 / RS-232 · SPI · I²C · UART · LoRa (SX1262)</td><td>Interfaces</td></tr>
+              <tr><td>PS1</td><td>Power</td><td>Buck / boost, low-noise LDOs &amp; references, power muxing, CC/CV charging</td><td>Power</td></tr>
+              <tr><td>TP1</td><td>Lab</td><td>Oscilloscope, logic analyzer, VNA, electronic load, rework &amp; bring-up</td><td>Validation</td></tr>
+              <tr><td>E1</td><td>EasyEDA</td><td>Where it started: the 2-layer RFID door opener</td><td>Board design</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-      <p class="contact-phone">(484) 524-3583 &nbsp;·&nbsp; U.S. Citizen &nbsp;·&nbsp; ITAR Certified</p>
-    </div>
-  </section>
+    </section>
 
-  <footer>
-    <p>Noel Johnbosco &copy; 2026 &nbsp;·&nbsp; Electrical Engineering @ Pitt</p>
+    <!-- ============================================================= CONTACT -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <span class="section-num">06</span>
+        <h2 class="contact-title" id="contact-title" data-split>Let's build something <em>that flies.</em></h2>
+        <p class="contact-sub reveal">Open to full-time roles and internships in hardware engineering, embedded systems and aerospace electronics.</p>
+        <div class="contact-actions reveal">
+          <button class="btn btn--gold btn--xl magnetic" type="button" data-copy="nbj5@pitt.edu"><span>nbj5@pitt.edu</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+          <a class="btn btn--ghost btn--xl magnetic" href="https://linkedin.com/in/noel-johnbosco" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+          <a class="btn btn--ghost btn--xl magnetic" href="https://github.com/noeljb2" target="_blank" rel="noopener"><span>GitHub</span></a>
+        </div>
+        <p class="contact-meta reveal"><a href="mailto:nbj5@pitt.edu">Email directly</a> · (484) 524-3583 · U.S. Citizen · ITAR certified</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Noel Johnbosco</span>
+      <span class="muted">3D models are real Altium STEP exports, rendered live with three.js.</span>
+      <a href="#top" class="link-arrow link-arrow--up">Back to top</a>
+    </div>
   </footer>
 
-  <!-- 3D VIEWER MODAL -->
-  <div id="viewer-modal">
-    <div class="viewer-box">
-      <div class="viewer-header">
-        <h3 id="viewer-title">3D Board View</h3>
-        <button class="viewer-close" onclick="close3DViewer()">✕</button>
-      </div>
-      <div id="three-canvas-wrapper">
-        <canvas id="three-canvas"></canvas>
-        <div class="viewer-loading" id="viewer-loading">
-          <div class="spinner"></div>
-          <span id="loading-label">Loading OpenCASCADE…</span>
-        </div>
-      </div>
-      <div class="viewer-hint">Left-drag: rotate &nbsp;·&nbsp; Right-drag / scroll: zoom &nbsp;·&nbsp; Middle-drag: pan</div>
+  <!-- lightbox -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <div class="lb-backdrop"></div>
+    <div class="lb-stage"><img class="lb-img" alt="" draggable="false" /></div>
+    <div class="lb-ui">
+      <p class="lb-caption"></p>
+      <span class="lb-count"></span>
+      <div class="lb-zoom"><button type="button" data-lb="out" aria-label="Zoom out">−</button><button type="button" data-lb="reset" aria-label="Reset zoom">1:1</button><button type="button" data-lb="in" aria-label="Zoom in">+</button></div>
+      <button class="lb-close" type="button" data-lb="close" aria-label="Close">✕</button>
+      <button class="lb-prev" type="button" data-lb="prev" aria-label="Previous image">‹</button>
+      <button class="lb-next" type="button" data-lb="next" aria-label="Next image">›</button>
     </div>
   </div>
 
-  <!-- Three.js via CDN -->
-  <script async src="https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.min.js"></script>
-  <script async src="https://cdn.jsdelivr.net/npm/three@0.164.1/examples/js/controls/OrbitControls.js"></script>
-  <script src="main.js"></script>
+  <!-- command palette -->
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="palette-backdrop" data-palette-close></div>
+    <div class="palette-box">
+      <input class="palette-input" type="text" placeholder="Jump to a section, open a board in 3D, copy email…" aria-label="Search commands" autocomplete="off" spellcheck="false" />
+      <ul class="palette-list" role="listbox"></ul>
+      <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> select</span><span><kbd>esc</kbd> close</span></div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}.loader{display:none}</style></noscript>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
