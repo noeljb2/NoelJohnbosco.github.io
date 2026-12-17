@@ -17,9 +17,30 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="modulepreload" href="assets/vendor/libs.min.js" />
-  <link rel="modulepreload" href="assets/js/main.js" />
-  <link rel="stylesheet" href="assets/css/site.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "./assets/vendor/libs.min.js": "./assets/vendor/libs.min.js?v=239cfc68f0",
+      "./assets/vendor/three.min.js": "./assets/vendor/three.min.js?v=60d35758b7",
+      "./assets/js/artwork.js": "./assets/js/artwork.js?v=15c79ccdd7",
+      "./assets/js/diagram.js": "./assets/js/diagram.js?v=00e57e5e32",
+      "./assets/js/hero.js": "./assets/js/hero.js?v=bacad81e95",
+      "./assets/js/hotspots.js": "./assets/js/hotspots.js?v=364f7f91eb",
+      "./assets/js/intro.js": "./assets/js/intro.js?v=34e6aefc8b",
+      "./assets/js/labubu.js": "./assets/js/labubu.js?v=f68145de3b",
+      "./assets/js/lightbox.js": "./assets/js/lightbox.js?v=52fa6891e4",
+      "./assets/js/main.js": "./assets/js/main.js?v=fd7e1c7b8b",
+      "./assets/js/palette.js": "./assets/js/palette.js?v=9006a7f9e0",
+      "./assets/js/scope.js": "./assets/js/scope.js?v=ddb15d1c92",
+      "./assets/js/stage.js": "./assets/js/stage.js?v=485d4686cd",
+      "./assets/js/util.js": "./assets/js/util.js?v=f2365a83d6",
+      "./assets/js/viewer.js": "./assets/js/viewer.js?v=f0ac1fc83e"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="assets/vendor/libs.min.js?v=239cfc68f0" />
+  <link rel="modulepreload" href="assets/js/main.js?v=fd7e1c7b8b" />
+  <link rel="stylesheet" href="assets/css/site.css?v=60f1dfcae4" />
   <script>document.documentElement.classList.replace('no-js','js');setTimeout(function(){if(!window.__nj)document.documentElement.classList.add('boot-fail')},6000);</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Noel Johnbosco","jobTitle":"Electrical Engineering Student — Hardware / PCB Design","alumniOf":"University of Pittsburgh","email":"mailto:nbj5@pitt.edu","sameAs":["https://linkedin.com/in/noel-johnbosco","https://github.com/noeljb2"]}
@@ -857,6 +878,6 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/main.js?v=fd7e1c7b8b"></script>
 </body>
 </html>

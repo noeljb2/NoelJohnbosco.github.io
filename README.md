@@ -10,7 +10,7 @@ A quiet, light design: off-white paper, ink type, one copper accent. Newsreader 
 
 - **Chapter openers.** Each featured board opens with a pinned, scroll-driven scene: the title gives way, the board rises edge-on and turns to face you, comes apart, and hairline callouts name the parts that matter.
 - **Airbrakes controller feature.** A sticky, step-by-step story of one system end to end: the board, the bare-metal firmware, the Simulink model and the Python hardware-in-the-loop rig.
-- **Play it (Labubu Bop It).** The game firmware ported line for line: the real board stands inside the printed shell, the right ear twists the pot, and you tilt and yell to play. Every ADC, I²C, I²S, UART and SPI transaction lights the parts it uses, with byte-exact DFPlayer frames in a bus log.
+- **Play it (Labubu Bop It).** The game firmware ported line for line: the real board sits behind the screen in the printed shell, the right ear is the pot (wired down to the board), and you tilt and yell to play. Every ADC, I²C, I²S, UART and SPI transaction lights the parts it uses, with byte-exact DFPlayer frames in a bus log.
 - **Live 3D boards.** The CM5 carrier, the Bop It (Labubu edition), the Christmas tree and the liquid-engine ground station are loaded from their real Altium STEP exports. The CM5 and Christmas tree surfaces (mask, copper, pads, silkscreen) are rendered from their Gerber X2 files. You can orbit, explode the assembly, X-ray the board, cut a section, measure between parts and toggle the enclosure. Click any part to see its designator, footprint and notes, or search the parts list.
 - **Layer viewer.** The Bop It copper, silk, mech and drill layers come from the vector Altium PCB print, with pan, zoom and flip-to-bottom.
 - **TSE V4 explorer.** Hotspots on the render, labelled from the board's own silkscreen.
@@ -45,6 +45,7 @@ assets/img/           photos, renders and schematic sheets (WebP)
 assets/vendor/        three.js r187, GSAP 3 + plugins, Lenis (pre-bundled, minified)
 assets/fonts/         Newsreader, Inter, JetBrains Mono (self-hosted woff2)
 models/               original STEP files, linked for download
+tools/stamp.mjs       version-stamps the CSS and JS URLs in index.html
 ```
 
 ## Run it locally
@@ -56,6 +57,16 @@ python3 -m http.server 8080
 ```
 
 Then open http://localhost:8080/.
+
+## Before you push
+
+GitHub Pages lets browsers cache CSS and JS for 10 minutes. So that a returning visitor never gets the new page with old scripts, every stylesheet and module URL in `index.html` carries a hash of its file. After changing anything in `assets/css`, `assets/js` or `assets/vendor`, run:
+
+```bash
+node tools/stamp.mjs
+```
+
+`node tools/stamp.mjs --check` exits with an error if the stamps are out of date.
 
 ## Adding or updating a board
 
