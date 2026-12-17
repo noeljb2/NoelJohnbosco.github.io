@@ -1,8 +1,8 @@
 /* ==========================================================================
-   TSE V4 hotspot explorer: annotated render with tilt + tabbed enclosure view.
+   TSE V4 hotspot explorer: annotated render + tabbed enclosure view.
    Positions are percentages of the render; labels follow the silkscreen.
    ========================================================================== */
-import { $, $$, finePointer, reduceMotion } from './util.js';
+import { $, $$, reduceMotion } from './util.js';
 
 const SPOTS = {
   tse: [
@@ -23,9 +23,13 @@ const SPOTS = {
   ],
 };
 
+// spot positions are measured on the full 954×770 render; the page shows the cut-out crop (913×707 from 16,47)
+const REMAP = { tse: [x => (x * 9.54 - 16) / 9.13, y => (y * 7.70 - 47) / 7.07] };
+
 export function initHotspots(el, bindTabs) {
   if (el.dataset.init) return; el.dataset.init = '1';
-  const spots = SPOTS[el.dataset.hotspots] || [];
+  const [fx, fy] = REMAP[el.dataset.hotspots] || [x => x, y => y];
+  const spots = (SPOTS[el.dataset.hotspots] || []).map(s => ({ ...s, x: +fx(s.x).toFixed(2), y: +fy(s.y).toFixed(2) }));
   const frame = $('[data-hs-panel="pcb"]', el);
   frame.insertAdjacentHTML('beforeend', spots.map((s, i) => `
     <button class="hs-dot${s.below ? ' is-below' : ''}${s.side ? ' is-' + s.side : ''}" type="button" style="left:${s.x}%;top:${s.y}%" aria-label="${s.t}: ${s.d}" data-i="${i}">
@@ -43,14 +47,6 @@ export function initHotspots(el, bindTabs) {
 
   bindTabs(el, '[data-hs-view]', 'data-hs-view', '[data-hs-panel]', 'data-hs-panel');
 
-  if (finePointer && !reduceMotion) {
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      $$('.hs-frame', el).forEach(f => { f.style.transform = `perspective(1400px) rotateX(${(-py * 4).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg)`; });
-    });
-    el.addEventListener('pointerleave', () => $$('.hs-frame', el).forEach(f => { f.style.transform = ''; }));
-  }
   // staggered pop-in of the markers
-  if (!reduceMotion) dots.forEach((d, i) => { d.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 500, delay: 200 + i * 60, easing: 'cubic-bezier(.34,1.56,.64,1)', fill: 'backwards' }); });
+  if (!reduceMotion) dots.forEach((d, i) => { d.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 500, delay: 200 + i * 60, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }); });
 }

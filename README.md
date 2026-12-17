@@ -6,11 +6,16 @@ Noel Johnbosco's hardware portfolio: flight hardware, test-stand DAQs and embedd
 
 ## What's on the page
 
+A quiet, light design: off-white paper, ink type, one copper accent. Newsreader for display, Inter for reading, JetBrains Mono only for real engineering data.
+
+- **Chapter openers.** Each featured board opens with a pinned, scroll-driven scene: the title gives way, the board rises edge-on and turns to face you, comes apart, and hairline callouts name the parts that matter.
+- **Airbrakes controller feature.** A sticky, step-by-step story of one system end to end: the board, the bare-metal firmware, the Simulink model and the Python hardware-in-the-loop rig.
 - **Live 3D boards.** The CM5 carrier, the Bop It (Labubu edition) and the liquid-engine ground station are loaded from their real Altium STEP exports. You can orbit, explode the assembly, X-ray the board, cut a section, measure between parts and toggle the enclosure. Click any part to see its designator, footprint and notes, or search the parts list.
 - **Layer viewer.** The Bop It copper, silk, mech and drill layers come from the vector Altium PCB print, with pan, zoom and flip-to-bottom.
 - **TSE V4 explorer.** Hotspots on the render, labelled from the board's own silkscreen.
 - **Interactive block diagrams** for each board. Hover or tap a block to trace its signal and power paths.
 - **DAQ scope.** The static-fire thrust curve, with a cursor readout and running impulse.
+- **Not pictured.** Blank fab-drawing plates for NASA Goddard and Hellbender Robotics boards that stay with those programs.
 - **Extras:** schematic galleries with a zoomable lightbox, a command palette (<kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> or <kbd>/</kbd>), and deep links to each viewer (`#3d-cm5`, `#3d-bopit`, `#3d-gs`).
 
 The page works on touch devices, keyboard only, and with reduced motion turned on.
@@ -22,8 +27,9 @@ index.html            single page
 404.html              GitHub Pages "not found" page (links use the /NoelJohnbosco.github.io/ base)
 assets/css/site.css   design system and layout
 assets/js/            ES modules, no build step
-  main.js             smooth scroll, loader, reveals, nav, cursor, lazy module loading
-  hero.js             generative PCB background
+  main.js             smooth scroll, reveals, nav, work-index preview, feature steps, lazy module loading
+  intro.js            pinned, scroll-driven chapter openers
+  hero.js             generative PCB drawing behind the hero
   stage.js viewer.js  3D board viewer (UI + three.js scene)
   artwork.js          PCB layer viewer
   diagram.js          block diagrams
@@ -35,7 +41,7 @@ assets/models/        board GLBs (meshopt-compressed, converted from the STEP fi
 assets/boards/bopit/  layer artwork (SVG) and copper/silk textures
 assets/img/           photos, renders and schematic sheets (WebP)
 assets/vendor/        three.js r187, GSAP 3 + plugins, Lenis (pre-bundled, minified)
-assets/fonts/         Space Grotesk, Inter, JetBrains Mono (self-hosted woff2)
+assets/fonts/         Newsreader, Inter, JetBrains Mono (self-hosted woff2)
 models/               original STEP files, linked for download
 ```
 
@@ -58,4 +64,4 @@ Then open http://localhost:8080/.
 
 ## Credits
 
-[three.js](https://threejs.org) (MIT) · [GSAP](https://gsap.com) (standard no-charge license) · [Lenis](https://github.com/darkroomengineering/lenis) (MIT) · Space Grotesk, Inter and JetBrains Mono (SIL OFL 1.1).
+[three.js](https://threejs.org) (MIT) · [GSAP](https://gsap.com) (standard no-charge license) · [Lenis](https://github.com/darkroomengineering/lenis) (MIT) · Newsreader, Inter and JetBrains Mono (SIL OFL 1.1).

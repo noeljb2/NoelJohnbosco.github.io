@@ -142,13 +142,13 @@ export function initDiagram(el) {
   const nodes = D.nodes;
   const parts = [];
   parts.push(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(key.toUpperCase())} block diagram">`);
-  parts.push(`<defs>${['sig', 'pwr'].map(t => `<marker id="dg-${key}-${t}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="${t === 'sig' ? '#8db3ff' : '#ffb81c'}" opacity=".85"/></marker>`).join('')}</defs>`);
+  parts.push(`<defs>${['sig', 'pwr'].map(t => `<marker id="dg-${key}-${t}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5 z" fill="${t === 'sig' ? '#2f62b3' : '#c47a3f'}" opacity=".9"/></marker>`).join('')}</defs>`);
   for (const g of D.groups) parts.push(`<g class="dg-g"><rect class="dg-group" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="12"/><text class="dg-group-label" x="${g.x + 12}" y="${g.y + 16}">${esc(g.label)}</text></g>`);
   D.edges.forEach(([a, b, type, label, o], i) => {
     const pts = route(nodes[a], nodes[b], o || {});
     const d = pathD(pts);
     const lp = label ? labelPos(pts) : null;
-    parts.push(`<g class="dg-edge-g" data-a="${a}" data-b="${b}" data-i="${i}"><path class="dg-edge" d="${d}" marker-end="url(#dg-${key}-${type})" style="stroke:${type === 'pwr' ? 'rgba(255,184,28,.38)' : 'rgba(141,179,255,.38)'}"/><path class="dg-flow dg-flow--${type}" d="${d}" style="animation-delay:${(-i * 0.37).toFixed(2)}s"/>${lp ? `<text class="dg-elabel" x="${lp.x.toFixed(1)}" y="${lp.y.toFixed(1)}" text-anchor="${lp.anchor}">${esc(label)}</text>` : ''}</g>`);
+    parts.push(`<g class="dg-edge-g" data-a="${a}" data-b="${b}" data-i="${i}"><path class="dg-edge" d="${d}" marker-end="url(#dg-${key}-${type})" style="stroke:${type === 'pwr' ? 'rgba(196,122,63,.55)' : 'rgba(47,98,179,.45)'}"/><path class="dg-flow dg-flow--${type}" d="${d}" style="animation-delay:${(-i * 0.37).toFixed(2)}s"/>${lp ? `<text class="dg-elabel" x="${lp.x.toFixed(1)}" y="${lp.y.toFixed(1)}" text-anchor="${lp.anchor}">${esc(label)}</text>` : ''}</g>`);
   });
   for (const [id, n] of Object.entries(nodes)) {
     const core = n.cls === 'core', cx = n.x + n.w / 2;
@@ -158,7 +158,7 @@ export function initDiagram(el) {
   }
   parts.push('</svg>');
   el.innerHTML = parts.join('') + '<div class="dg-tip" role="status"></div>';
-  el.insertAdjacentHTML('afterend', '<div class="dg-legend"><span><i style="background:#8db3ff"></i>Signal</span><span><i style="background:#ffb81c"></i>Power</span><span class="dg-swipe" hidden>Swipe to pan ⇆</span></div>');
+  el.insertAdjacentHTML('afterend', '<div class="dg-legend"><span><i style="background:#2f62b3"></i>Signal</span><span><i style="background:#c47a3f"></i>Power</span><span class="dg-swipe" hidden>Swipe to pan ⇆</span></div>');
   // narrow screens scroll the diagram sideways: fade the clipped edge and say so
   const swipe = el.nextElementSibling.querySelector('.dg-swipe');
   const edgeFade = () => {
